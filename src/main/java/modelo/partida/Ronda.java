@@ -1,11 +1,15 @@
-package Modelo.Ronda;
+package modelo.partida;
 
-import Modelo.Jugador.Jugador;
+import modelo.jugador.Jugador;
+
+import java.util.Random;
 
 public class Ronda {
 
     private final Jugador jugador;
     private final Jugador computadora;
+
+    private Jugador jugadorActual;
 
     private boolean pasoJugador;
     private boolean pasoComputadora;
@@ -16,6 +20,34 @@ public class Ronda {
 
         this.pasoJugador = false;
         this.pasoComputadora = false;
+
+        definirJugadorQueEmpieza();
+    }
+
+    private void definirJugadorQueEmpieza() {
+        Random random = new Random();
+
+        if (random.nextBoolean()) {
+            jugadorActual = jugador;
+        } else {
+            jugadorActual = computadora;
+        }
+    }
+
+    public Jugador getJugadorActual() {
+        return jugadorActual;
+    }
+
+    public void cambiarTurno() {
+        if (jugadorActual == jugador) {
+            if (!pasoComputadora) {
+                jugadorActual = computadora;
+            }
+        } else {
+            if (!pasoJugador) {
+                jugadorActual = jugador;
+            }
+        }
     }
 
     public void pasar(Jugador player) {

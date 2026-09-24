@@ -1,4 +1,7 @@
-package Modelo.Carta;
+package modelo.cartas;
+
+import modelo.jugador.Jugador;
+import modelo.tablero.Tablero;
 
 public abstract class Carta {
 
@@ -17,4 +20,6 @@ public abstract class Carta {
     public Faccion getFaccion() {
         return faccion;
     }
+
+    public abstract void jugar(Tablero tablero, Jugador jugador);
 }

@@ -1,4 +1,6 @@
-package Modelo.Carta;
+package modelo.jugador;
+
+import modelo.cartas.Carta;
 
 import java.util.ArrayList;
 import java.util.Collections;

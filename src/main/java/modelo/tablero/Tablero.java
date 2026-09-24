@@ -1,0 +1,41 @@
+package modelo.tablero;
+
+import modelo.cartas.CartaClima;
+import modelo.cartas.CartaCriatura;
+import modelo.jugador.Jugador;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class Tablero {
+    private CartaClima cartaClimaActual;
+    private final Map<Jugador, CampoJugador> campos;
+
+    public Tablero() {
+        this.campos = new HashMap<>();
+    }
+
+    public void agregarCriatura(Jugador jugador, CartaCriatura criatura) {
+        CampoJugador campo = campos.get(jugador);
+        campo.agregarCriatura(criatura);
+    }
+
+    public List<CartaCriatura> retirarCriaturas(Jugador jugador) {
+        CampoJugador campo = campos.get(jugador);
+        return campo.retirarTodasLasCriaturas();
+    }
+
+    public int calcularFuerzaTotal(Jugador jugador) {
+        return campos.get(jugador).calcularFuerzaMilitar();
+    }
+
+    public void jugarCriatura(Jugador jugador, CartaCriatura criatura) {
+        CampoJugador campo = campos.get(jugador);
+        campo.agregarCriatura(criatura);
+    }
+
+    public void jugarClima(CartaClima clima) {
+        cartaClimaActual = clima;
+    }
+}

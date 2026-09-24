@@ -1,8 +1,8 @@
-package Modelo.Jugador;
+package modelo.jugador;
 
-import Modelo.Carta.Carta;
-import Modelo.Carta.Mano;
-import Modelo.Carta.Mazo;
+import modelo.cartas.Carta;
+
+import java.util.List;
 
 public class Jugador {
     final int VIDAS = 3;
@@ -10,19 +10,27 @@ public class Jugador {
     private int vidas;
     private final Mazo mazo;
     private final Mano mano;
+    private final Descarte descarte;
 
-    public Jugador(Mazo mazo, Mano mano) {
+    public Jugador(Mazo mazo, Mano mano, Descarte descarte) {
         this.vidas = VIDAS;
         this.mazo = mazo;
         this.mano = mano;
+        this.descarte = descarte;
+    }
+
+    public void descartarCartas(List<? extends Carta> cartas) {
+        for (Carta carta : cartas) {
+            descarte.agregarCarta(carta);
+        }
     }
 
     public void tomarCarta() {
         mano.agregarCarta(mazo.robarCarta());
     }
 
-    public Carta jugarCarta(Carta carta) {
-        return mano.sacarCarta(carta);
+    public void seleccionarCarta(Carta carta) {
+        mano.sacarCarta(carta);
     }
 
     public int verVidas() {

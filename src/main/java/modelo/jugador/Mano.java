@@ -1,4 +1,6 @@
-package Modelo.Carta;
+package modelo.jugador;
+
+import modelo.cartas.Carta;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,12 +16,11 @@ public class Mano {
         cartas.add(carta);
     }
 
-    public Carta sacarCarta(Carta carta) {
+    public void sacarCarta(Carta carta) {
         if (!cartas.contains(carta)) {
-            throw new IllegalArgumentException("La carta no está en la mano");
+            throw new IllegalArgumentException("La carta no estÃ¡ en la mano");
         }
         cartas.remove(carta);
-        return carta;
     }
 
     public int cantidadCartas() {

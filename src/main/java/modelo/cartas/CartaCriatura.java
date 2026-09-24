@@ -1,4 +1,7 @@
-package Modelo.Carta;
+package modelo.cartas;
+
+import modelo.jugador.Jugador;
+import modelo.tablero.Tablero;
 
 public class CartaCriatura extends Carta {
 
@@ -17,5 +20,10 @@ public class CartaCriatura extends Carta {
 
     public TipoAtaque getTipoAtaque() {
         return tipoAtaque;
+    }
+
+    @Override
+    public void jugar(Tablero tablero, Jugador jugador) {
+        tablero.jugarCriatura(jugador, this);
     }
 }
