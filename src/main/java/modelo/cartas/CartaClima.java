@@ -1,5 +1,6 @@
 package modelo.cartas;
 
+import modelo.efectos.ContextoJugada;
 import modelo.jugador.Jugador;
 import modelo.tablero.Tablero;
 
@@ -9,7 +10,8 @@ public class CartaClima extends Carta {
     }
 
     @Override
-    public void jugar(Tablero tablero, Jugador jugador) {
+    public void jugar(ContextoJugada contexto) {
+        Tablero tablero = contexto.getTablero();
         tablero.jugarClima(this);
     }
 }

@@ -2,6 +2,8 @@ package modelo.partida;
 
 import modelo.cartas.Carta;
 import modelo.cartas.CartaCriatura;
+import modelo.cartas.TipoAtaque;
+import modelo.efectos.ContextoJugada;
 import modelo.jugador.Mano;
 import modelo.jugador.Mazo;
 import modelo.jugador.Descarte;
@@ -30,7 +32,15 @@ public class Partida {
         numeroRonda++;
     }
 
-    public void jugarCarta(Jugador jugador, Carta carta) {
+    private void ejecutarJugada(Jugador jugador, Carta carta, ContextoJugada contexto) {
+        validarJugada(jugador);
+
+        jugador.seleccionarCarta(carta);
+        carta.jugar(contexto);
+        rondaActual.cambiarTurno();
+    }
+
+    private void validarJugada(Jugador jugador) {
         Jugador jugadorActual = rondaActual.getJugadorActual();
 
         if (jugador != jugadorActual) {
@@ -40,20 +50,27 @@ public class Partida {
         if (rondaActual.paso(jugador)) {
             throw new IllegalArgumentException("El jugador ya paso");
         }
+    }
 
-        jugador.seleccionarCarta(carta);
-        carta.jugar(tablero, jugador);
-        rondaActual.cambiarTurno();
+    // jugarCarta sin objetivo
+    public void jugarCarta(Jugador jugador, Carta carta) {
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero);
+        ejecutarJugada(jugador, carta, contexto);
+    }
+
+    // jugarCarta con criatura objetivo
+    public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador jugadorObjetivo) {
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, criaturaObjetivo);
+        ejecutarJugada(jugador, carta, contexto);
+    }
+
+    public void jugarCarta(Jugador jugador, Carta carta, TipoAtaque lineaObjetivo, Jugador jugadorObjetivo) {
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, lineaObjetivo);
+        ejecutarJugada(jugador, carta, contexto);
     }
 
     public void pasar(Jugador jugador) {
-        if (jugador != rondaActual.getJugadorActual()) {
-            throw new IllegalArgumentException("NO es el turno de este jugador");
-        }
-
-        if (rondaActual.paso(jugador)) {
-            throw new IllegalArgumentException("Este jugador ya paso");
-        }
+        validarJugada(jugador);
 
         rondaActual.pasar(jugador);
 

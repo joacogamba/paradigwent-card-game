@@ -42,4 +42,11 @@ public class CampoJugador {
 
         return fuerzaMilitar;
     }
+
+    public CartaCriatura retirarCriatura(CartaCriatura criatura) {
+        TipoAtaque tipo = criatura.getTipoAtaque();
+        LineaAtaque linea = lineas.get(tipo);
+
+        return linea.sacarCriatura(criatura);
+    }
 }

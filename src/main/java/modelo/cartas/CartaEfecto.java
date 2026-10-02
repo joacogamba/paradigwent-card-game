@@ -1,8 +1,9 @@
 package modelo.cartas;
 
+import modelo.efectos.ContextoJugada;
 import modelo.efectos.Efecto;
 import modelo.jugador.Jugador;
-import modelo.tablero.Tablero;
+import java.util.List;
 
 public class CartaEfecto extends Carta {
     private final Efecto efecto;
@@ -13,7 +14,10 @@ public class CartaEfecto extends Carta {
     }
 
     @Override
-    public void jugar(Tablero tablero, Jugador jugador) {
-        efecto.aplicar(jugador);
+    public void jugar(ContextoJugada contexto) {
+        efecto.aplicar(contexto);
+
+        Jugador jugador = contexto.getJugador();
+        jugador.descartarCartas(List.of(this));
     }
 }

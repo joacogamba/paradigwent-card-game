@@ -48,4 +48,13 @@ public class LineaAtaque {
     public TipoAtaque getTipo() {
         return tipo;
     }
+
+    public CartaCriatura sacarCriatura(CartaCriatura criatura) {
+        if (!criaturas.remove(criatura)) {
+            throw new IllegalArgumentException(
+                    "La criatura no se encuentra en esta linea"
+            );
+        }
+        return criatura;
+    }
 }

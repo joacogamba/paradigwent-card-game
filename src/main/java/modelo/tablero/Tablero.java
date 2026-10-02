@@ -38,4 +38,9 @@ public class Tablero {
     public void jugarClima(CartaClima clima) {
         cartaClimaActual = clima;
     }
+
+    public CartaCriatura retirarCriatura(Jugador jugador, CartaCriatura criatura) {
+        CampoJugador campo = campos.get(jugador);
+        return campo.retirarCriatura(criatura);
+    }
 }

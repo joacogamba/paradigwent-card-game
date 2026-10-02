@@ -1,10 +1,10 @@
 package modelo.cartas;
 
+import modelo.efectos.ContextoJugada;
 import modelo.jugador.Jugador;
 import modelo.tablero.Tablero;
 
 public class CartaCriatura extends Carta {
-
     private int fuerza;
     private final TipoAtaque tipoAtaque;
 
@@ -23,7 +23,13 @@ public class CartaCriatura extends Carta {
     }
 
     @Override
-    public void jugar(Tablero tablero, Jugador jugador) {
+    public void jugar(ContextoJugada contexto) {
+        Tablero tablero = contexto.getTablero();
+        Jugador jugador = contexto.getJugador();
         tablero.jugarCriatura(jugador, this);
+    }
+
+    public void duplicarFuerza() {
+        fuerza *= 2;
     }
 }

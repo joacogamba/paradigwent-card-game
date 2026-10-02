@@ -1,10 +1,10 @@
 package modelo.cartas;
 
+import modelo.efectos.ContextoJugada;
 import modelo.jugador.Jugador;
 import modelo.tablero.Tablero;
 
 public abstract class Carta {
-
     private final String nombre;
     private final Faccion faccion;
 
@@ -21,5 +21,5 @@ public abstract class Carta {
         return faccion;
     }
 
-    public abstract void jugar(Tablero tablero, Jugador jugador);
+    public abstract void jugar(ContextoJugada contexto);
 }
