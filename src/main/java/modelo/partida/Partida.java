@@ -8,6 +8,7 @@ import modelo.jugador.Mano;
 import modelo.jugador.Mazo;
 import modelo.jugador.Descarte;
 import modelo.jugador.Jugador;
+import modelo.tablero.LineaAtaque;
 import modelo.tablero.Tablero;
 
 import java.util.List;
@@ -60,11 +61,24 @@ public class Partida {
 
     // jugarCarta con criatura objetivo
     public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador jugadorObjetivo) {
+        if (!tablero.contieneCriatura(jugadorObjetivo, criaturaObjetivo)) {
+            throw new IllegalArgumentException(
+                    "La criatura objetivo no pertenece al campo de ese jugador"
+            );
+        }
+
         ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, criaturaObjetivo);
         ejecutarJugada(jugador, carta, contexto);
     }
 
-    public void jugarCarta(Jugador jugador, Carta carta, TipoAtaque lineaObjetivo, Jugador jugadorObjetivo) {
+    // jugarCarta con linea objetivo
+    public void jugarCarta(Jugador jugador, Carta carta, Jugador jugadorObjetivo, LineaAtaque lineaObjetivo) {
+        if (!tablero.contieneLinea(jugadorObjetivo, lineaObjetivo)) {
+            throw new IllegalArgumentException(
+                    "La línea objetivo no pertenece al campo de ese jugador"
+            );
+        }
+
         ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, lineaObjetivo);
         ejecutarJugada(jugador, carta, contexto);
     }

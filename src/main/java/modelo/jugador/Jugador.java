@@ -44,4 +44,8 @@ public class Jugador {
     public boolean sigueEnJuego() {
         return vidas > 0;
     }
+
+    public void tomarCartaDescarte(Carta carta) {
+        mano.agregarCarta(descarte.sacarCarta(carta));
+    }
 }

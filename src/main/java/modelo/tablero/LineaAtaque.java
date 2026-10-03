@@ -57,4 +57,14 @@ public class LineaAtaque {
         }
         return criatura;
     }
+
+    public boolean contieneCriatura(CartaCriatura criatura) {
+        return criaturas.contains(criatura);
+    }
+
+    public void duplicarFuerza() {
+        for (CartaCriatura criatura : criaturas) {
+            criatura.duplicarFuerza();
+        }
+    }
 }

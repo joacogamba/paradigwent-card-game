@@ -43,4 +43,22 @@ public class Tablero {
         CampoJugador campo = campos.get(jugador);
         return campo.retirarCriatura(criatura);
     }
+
+    public boolean contieneCriatura(Jugador jugador, CartaCriatura criatura) {
+        CampoJugador campo = campos.get(jugador);
+
+        if (campo == null) {
+            return false;
+        }
+        return campo.contieneCriatura(criatura);
+    }
+
+    public boolean contieneLinea(Jugador jugador, LineaAtaque linea) {
+        CampoJugador campo = campos.get(jugador);
+
+        if (campo == null) {
+            return false;
+        }
+        return campo.contieneLinea(linea);
+    }
 }

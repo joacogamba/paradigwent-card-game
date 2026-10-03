@@ -49,4 +49,12 @@ public class CampoJugador {
 
         return linea.sacarCriatura(criatura);
     }
+
+    public boolean contieneCriatura(CartaCriatura criatura) {
+        return lineas.get(criatura.getTipoAtaque()).contieneCriatura(criatura);
+    }
+
+    public boolean contieneLinea(LineaAtaque linea) {
+        return lineas.containsValue(linea);
+    }
 }
