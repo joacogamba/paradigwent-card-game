@@ -1,4 +1,4 @@
-package modelo.efectos;
+package modelo.partida;
 
 import modelo.cartas.Carta;
 import modelo.cartas.CartaCriatura;

@@ -10,6 +10,7 @@ import java.util.Map;
 
 public class Tablero {
     private CartaClima cartaClimaActual;
+    private Jugador jugadorClimaActual;
     private final Map<Jugador, CampoJugador> campos;
 
     public Tablero() {
@@ -27,7 +28,8 @@ public class Tablero {
     }
 
     public int calcularFuerzaTotal(Jugador jugador) {
-        return campos.get(jugador).calcularFuerzaMilitar();
+        CampoJugador campo = campos.get(jugador);
+        return campo.calcularFuerzaMilitar(cartaClimaActual);
     }
 
     public void jugarCriatura(Jugador jugador, CartaCriatura criatura) {
@@ -35,8 +37,13 @@ public class Tablero {
         campo.agregarCriatura(criatura);
     }
 
-    public void jugarClima(CartaClima clima) {
-        cartaClimaActual = clima;
+    public void jugarClima(CartaClima nuevoClima, Jugador jugador) {
+        if (cartaClimaActual != null) {
+            jugadorClimaActual.descartarCartas(List.of(cartaClimaActual));
+        }
+
+        cartaClimaActual = nuevoClima;
+        jugadorClimaActual = jugador;
     }
 
     public CartaCriatura retirarCriatura(Jugador jugador, CartaCriatura criatura) {
@@ -60,5 +67,14 @@ public class Tablero {
             return false;
         }
         return campo.contieneLinea(linea);
+    }
+
+    public void limpiarClima() {
+        if (cartaClimaActual != null) {
+            jugadorClimaActual.descartarCartas(List.of(cartaClimaActual));
+        }
+
+        cartaClimaActual = null;
+        jugadorClimaActual = null;
     }
 }

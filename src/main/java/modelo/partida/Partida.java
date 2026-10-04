@@ -2,8 +2,6 @@ package modelo.partida;
 
 import modelo.cartas.Carta;
 import modelo.cartas.CartaCriatura;
-import modelo.cartas.TipoAtaque;
-import modelo.efectos.ContextoJugada;
 import modelo.jugador.Mano;
 import modelo.jugador.Mazo;
 import modelo.jugador.Descarte;

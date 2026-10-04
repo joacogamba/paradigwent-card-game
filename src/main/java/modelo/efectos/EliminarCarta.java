@@ -2,6 +2,8 @@ package modelo.efectos;
 
 import modelo.cartas.CartaCriatura;
 import modelo.jugador.Jugador;
+import modelo.partida.ContextoJugada;
+
 import java.util.List;
 
 public class EliminarCarta implements Efecto {

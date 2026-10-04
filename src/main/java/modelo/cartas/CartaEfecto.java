@@ -1,6 +1,6 @@
 package modelo.cartas;
 
-import modelo.efectos.ContextoJugada;
+import modelo.partida.ContextoJugada;
 import modelo.efectos.Efecto;
 import modelo.jugador.Jugador;
 import java.util.List;

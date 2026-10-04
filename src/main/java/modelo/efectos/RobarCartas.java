@@ -1,11 +1,10 @@
 package modelo.efectos;
 
-import modelo.jugador.Jugador;
+import modelo.partida.ContextoJugada;
 
 public class RobarCartas implements Efecto {
     @Override
     public void aplicar(ContextoJugada contexto) {
-        Jugador jugador = contexto.getJugador();
-        jugador.tomarCarta();
+        contexto.getJugador().tomarCarta();
     }
 }

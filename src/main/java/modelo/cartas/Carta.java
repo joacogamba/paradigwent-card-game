@@ -1,8 +1,6 @@
 package modelo.cartas;
 
-import modelo.efectos.ContextoJugada;
-import modelo.jugador.Jugador;
-import modelo.tablero.Tablero;
+import modelo.partida.ContextoJugada;
 
 public abstract class Carta {
     private final String nombre;

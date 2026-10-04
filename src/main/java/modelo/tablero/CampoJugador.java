@@ -1,5 +1,6 @@
 package modelo.tablero;
 
+import modelo.cartas.CartaClima;
 import modelo.cartas.CartaCriatura;
 import modelo.cartas.TipoAtaque;
 
@@ -33,14 +34,14 @@ public class CampoJugador {
         return criaturasRetiradas;
     }
 
-    public int calcularFuerzaMilitar() {
-        int fuerzaMilitar = 0;
+    public int calcularFuerzaMilitar(CartaClima clima) {
+        int fuerzaTotal = 0;
 
         for (LineaAtaque linea : lineas.values()) {
-            fuerzaMilitar += linea.calcularFuerza();
+            fuerzaTotal += linea.calcularFuerza(clima);
         }
 
-        return fuerzaMilitar;
+        return fuerzaTotal;
     }
 
     public CartaCriatura retirarCriatura(CartaCriatura criatura) {

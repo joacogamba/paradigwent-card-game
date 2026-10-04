@@ -1,5 +1,6 @@
 package modelo.tablero;
 
+import modelo.cartas.CartaClima;
 import modelo.cartas.CartaCriatura;
 import modelo.cartas.TipoAtaque;
 
@@ -36,11 +37,16 @@ public class LineaAtaque {
         return retiradas;
     }
 
-    public int calcularFuerza() {
+    public int calcularFuerza(CartaClima clima) {
         int fuerzaTotal = 0;
 
         for (CartaCriatura criatura : criaturas) {
-            fuerzaTotal += criatura.getFuerza();
+            int fuerza = criatura.getFuerza();
+
+            if (clima != null) {
+                fuerza = clima.modificarFuerza(tipo, fuerza);
+            }
+            fuerzaTotal += fuerza;
         }
         return fuerzaTotal;
     }
@@ -51,9 +57,7 @@ public class LineaAtaque {
 
     public CartaCriatura sacarCriatura(CartaCriatura criatura) {
         if (!criaturas.remove(criatura)) {
-            throw new IllegalArgumentException(
-                    "La criatura no se encuentra en esta linea"
-            );
+            throw new IllegalArgumentException("La criatura no se encuentra en esta linea");
         }
         return criatura;
     }
