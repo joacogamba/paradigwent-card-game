@@ -1,25 +1,23 @@
 package modelo.partida;
 
 import modelo.jugador.Jugador;
-
 import java.util.Random;
 
 public class Ronda {
-
-    private final Jugador jugador;
-    private final Jugador computadora;
+    private final Jugador jugador1;
+    private final Jugador jugador2;
 
     private Jugador jugadorActual;
 
-    private boolean pasoJugador;
-    private boolean pasoComputadora;
+    private boolean pasoJugador1;
+    private boolean pasoJugador2;
 
-    public Ronda(Jugador jugador, Jugador computadora) {
-        this.jugador = jugador;
-        this.computadora = computadora;
+    public Ronda(Jugador jugador1, Jugador jugador2) {
+        this.jugador1 = jugador1;
+        this.jugador2 = jugador2;
 
-        this.pasoJugador = false;
-        this.pasoComputadora = false;
+        this.pasoJugador1 = false;
+        this.pasoJugador2 = false;
 
         definirJugadorQueEmpieza();
     }
@@ -28,9 +26,9 @@ public class Ronda {
         Random random = new Random();
 
         if (random.nextBoolean()) {
-            jugadorActual = jugador;
+            jugadorActual = jugador1;
         } else {
-            jugadorActual = computadora;
+            jugadorActual = jugador2;
         }
     }
 
@@ -39,36 +37,36 @@ public class Ronda {
     }
 
     public void cambiarTurno() {
-        if (jugadorActual == jugador) {
-            if (!pasoComputadora) {
-                jugadorActual = computadora;
+        if (jugadorActual == jugador1) {
+            if (!pasoJugador2) {
+                jugadorActual = jugador2;
             }
         } else {
-            if (!pasoJugador) {
-                jugadorActual = jugador;
+            if (!pasoJugador1) {
+                jugadorActual = jugador1;
             }
         }
     }
 
     public void pasar(Jugador player) {
-        if (player == jugador) {
-            pasoJugador = true;
-        } else if (player == computadora) {
-            pasoComputadora = true;
+        if (player == jugador1) {
+            pasoJugador1 = true;
+        } else if (player == jugador2) {
+            pasoJugador2 = true;
         } else {
             throw new IllegalArgumentException("El jugador no pertenece a esta ronda");
         }
     }
 
     public boolean terminoRonda() {
-        return pasoComputadora && pasoJugador;
+        return pasoJugador2 && pasoJugador1;
     }
 
     public boolean paso(Jugador player) {
-        if (player == jugador) {
-            return pasoJugador;
-        } else if (player == computadora) {
-            return pasoComputadora;
+        if (player == jugador1) {
+            return pasoJugador1;
+        } else if (player == jugador2) {
+            return pasoJugador2;
         }
         throw new IllegalArgumentException("El jugador no pertenece a esta ronda");
     }

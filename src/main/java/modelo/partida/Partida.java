@@ -12,37 +12,37 @@ import modelo.tablero.Tablero;
 import java.util.List;
 
 public class Partida {
-    private Jugador jugador;
-    private Jugador computadora;
+    private Jugador jugador1;
+    private Jugador jugador2;
     private Tablero tablero;
     private Ronda rondaActual;
     private int numeroRonda;
 
     public void iniciarPartida() {
-        this.jugador = new Jugador(new Mazo(), new Mano(), new Descarte());
-        this.computadora = new Jugador(new Mazo(), new Mano(), new Descarte());
+        this.jugador1 = new Jugador(new Mazo(), new Mano(), new Descarte());
+        this.jugador2 = new Jugador(new Mazo(), new Mano(), new Descarte());
         this.tablero = new Tablero();
-        this.rondaActual = new Ronda(jugador, computadora);
+        this.rondaActual = new Ronda(jugador1, jugador2);
         this.numeroRonda = 1;
     }
 
     public void iniciarNuevaRonda() {
-        rondaActual = new Ronda(jugador, computadora);
+        rondaActual = new Ronda(jugador1, jugador2);
         numeroRonda++;
     }
 
-    private void ejecutarJugada(Jugador jugador, Carta carta, ContextoJugada contexto) {
-        validarJugada(jugador);
+    private void ejecutarJugada(Jugador jugador1, Carta carta, ContextoJugada contexto) {
+        validarJugada(jugador1);
 
-        jugador.seleccionarCarta(carta);
+        jugador1.seleccionarCarta(carta);
         carta.jugar(contexto);
         rondaActual.cambiarTurno();
     }
 
     private void validarJugada(Jugador jugador) {
-        Jugador jugadorActual = rondaActual.getJugadorActual();
+        Jugador juagdorActual = rondaActual.getJugadorActual();
 
-        if (jugador != jugadorActual) {
+        if (jugador != juagdorActual) {
             throw new IllegalArgumentException("No es el turno de este jugador");
         }
 
@@ -58,26 +58,22 @@ public class Partida {
     }
 
     // jugarCarta con criatura objetivo
-    public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador jugadorObjetivo) {
-        if (!tablero.contieneCriatura(jugadorObjetivo, criaturaObjetivo)) {
-            throw new IllegalArgumentException(
-                    "La criatura objetivo no pertenece al campo de ese jugador"
-            );
+    public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador juagdorObjetivo) {
+        if (!tablero.contieneCriatura(juagdorObjetivo, criaturaObjetivo)) {
+            throw new IllegalArgumentException("La criatura objetivo no pertenece al campo de ese jugador");
         }
 
-        ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, criaturaObjetivo);
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero, juagdorObjetivo, criaturaObjetivo);
         ejecutarJugada(jugador, carta, contexto);
     }
 
     // jugarCarta con linea objetivo
-    public void jugarCarta(Jugador jugador, Carta carta, Jugador jugadorObjetivo, LineaAtaque lineaObjetivo) {
-        if (!tablero.contieneLinea(jugadorObjetivo, lineaObjetivo)) {
-            throw new IllegalArgumentException(
-                    "La línea objetivo no pertenece al campo de ese jugador"
-            );
+    public void jugarCarta(Jugador jugador, Carta carta, Jugador juagdorObjetivo, LineaAtaque lineaObjetivo) {
+        if (!tablero.contieneLinea(juagdorObjetivo, lineaObjetivo)) {
+            throw new IllegalArgumentException("La línea objetivo no pertenece al campo de ese jugador");
         }
 
-        ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, lineaObjetivo);
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero, juagdorObjetivo, lineaObjetivo);
         ejecutarJugada(jugador, carta, contexto);
     }
 
@@ -96,11 +92,11 @@ public class Partida {
     public void finalizarRonda() {
         resolverGanadorRonda();
 
-        List<CartaCriatura> cartasJugador = tablero.retirarCriaturas(jugador);
-        jugador.descartarCartas(cartasJugador);
+        List<CartaCriatura> cartasJugador1 = tablero.retirarCriaturas(jugador1);
+        jugador1.descartarCartas(cartasJugador1);
 
-        List<CartaCriatura> cartasComputadora = tablero.retirarCriaturas(computadora);
-        computadora.descartarCartas(cartasComputadora);
+        List<CartaCriatura> cartasJugador2 = tablero.retirarCriaturas(jugador2);
+        jugador2.descartarCartas(cartasJugador2);
 
         if (!terminoPartida()) {
             iniciarNuevaRonda();
@@ -108,34 +104,38 @@ public class Partida {
     }
 
     public void resolverGanadorRonda() {
-        int fuerzaTotalJugador = tablero.calcularFuerzaTotal(jugador);
-        int fuerzaTotalComputadora = tablero.calcularFuerzaTotal(computadora);
+        int fuerzaTotalJugador1 = tablero.calcularFuerzaTotal(jugador1);
+        int fuerzaTotalJugador2 = tablero.calcularFuerzaTotal(jugador2);
 
-        if (fuerzaTotalJugador > fuerzaTotalComputadora) {
-            computadora.perderVida();
+        if (fuerzaTotalJugador1 > fuerzaTotalJugador2) {
+            jugador2.perderVida();
 
-        } else if (fuerzaTotalJugador < fuerzaTotalComputadora) {
-            jugador.perderVida();
+        } else if (fuerzaTotalJugador1 < fuerzaTotalJugador2) {
+            jugador1.perderVida();
 
         } else {
-            jugador.perderVida();
-            computadora.perderVida();
+            jugador1.perderVida();
+            jugador2.perderVida();
         }
     }
 
     public boolean terminoPartida() {
-        return !jugador.sigueEnJuego() || !computadora.sigueEnJuego();
+        return !jugador1.sigueEnJuego() || !jugador2.sigueEnJuego();
     }
 
     public Jugador obtenerGanador() {
-        if (jugador.sigueEnJuego() && !computadora.sigueEnJuego()) {
-            return jugador;
+        if (jugador1.sigueEnJuego() && !jugador2.sigueEnJuego()) {
+            return jugador1;
 
-        } else if (!jugador.sigueEnJuego() && computadora.sigueEnJuego()) {
-            return computadora;
+        } else if (!jugador1.sigueEnJuego() && jugador2.sigueEnJuego()) {
+            return jugador2;
 
         } else {
             return null;
         }
+    }
+
+    public int getNumeroRonda() {
+        return numeroRonda;
     }
 }
