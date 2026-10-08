@@ -14,6 +14,11 @@ public class CartaEfecto extends Carta {
     }
 
     @Override
+    public void validarJugada(ContextoJugada contexto) {
+        efecto.validar(contexto);
+    }
+
+    @Override
     public void jugar(ContextoJugada contexto) {
         efecto.aplicar(contexto);
 

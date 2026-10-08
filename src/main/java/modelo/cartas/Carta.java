@@ -20,4 +20,6 @@ public abstract class Carta {
     }
 
     public abstract void jugar(ContextoJugada contexto);
+
+    public void validarJugada(ContextoJugada contexto) {}
 }

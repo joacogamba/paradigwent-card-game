@@ -8,15 +8,24 @@ import java.util.List;
 
 public class EliminarCarta implements Efecto {
     @Override
-    public void aplicar(ContextoJugada contexto) {
-        Jugador jugador = contexto.getJugador();
+    public void validar(ContextoJugada contexto) {
+        contexto.getCriaturaObjetivo();
         Jugador jugadorObjetivo = contexto.getJugadorObjetivo();
 
-        if (jugador == jugadorObjetivo) {
-            throw new IllegalArgumentException("No se puede eliminar una criatura propia");
+        if (jugadorObjetivo == null) {
+            throw new IllegalStateException("La jugada no tiene un jugador objetivo");
         }
 
+        if (contexto.getJugador() == jugadorObjetivo) {
+            throw new IllegalArgumentException("No se puede eliminar una criatura propia");
+        }
+    }
+
+    @Override
+    public void aplicar(ContextoJugada contexto) {
+        Jugador jugadorObjetivo = contexto.getJugadorObjetivo();
         CartaCriatura criaturaObjetivo = contexto.getCriaturaObjetivo();
+
         CartaCriatura criaturaEliminada = contexto.getTablero().retirarCriatura(jugadorObjetivo, criaturaObjetivo);
         jugadorObjetivo.descartarCartas(List.of(criaturaEliminada));
     }

@@ -2,6 +2,7 @@ package modelo.tablero;
 
 import modelo.cartas.CartaClima;
 import modelo.cartas.CartaCriatura;
+import modelo.cartas.TipoAtaque;
 import modelo.jugador.Jugador;
 
 import java.util.HashMap;
@@ -84,5 +85,14 @@ public class Tablero {
             throw new IllegalArgumentException("El jugador no pertenece al tablero");
         }
         return campo;
+    }
+
+    public LineaAtaque obtenerLinea(Jugador jugador, TipoAtaque tipo) {
+        CampoJugador campo = campos.get(jugador);
+
+        if (campo == null) {
+            throw new IllegalArgumentException("El jugador no pertenece al tablero");
+        }
+        return campo.obtenerLinea(tipo);
     }
 }

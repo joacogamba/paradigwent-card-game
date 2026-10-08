@@ -18,7 +18,7 @@ public class Mano {
 
     public void sacarCarta(Carta carta) {
         if (!cartas.contains(carta)) {
-            throw new IllegalArgumentException("La carta no estÃ¡ en la mano");
+            throw new IllegalArgumentException("La carta no esta en la mano");
         }
         cartas.remove(carta);
     }

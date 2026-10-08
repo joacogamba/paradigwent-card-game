@@ -1,5 +1,9 @@
 module ar.edu.fiuba.paradigmas {
     requires javafx.controls;
-    exports ar.edu.fiuba.paradigmas;
+    requires javafx.fxml;
     requires com.google.gson;
+
+    exports ar.edu.fiuba.paradigmas;
+
+    opens controlador to javafx.fxml;
 }

@@ -12,6 +12,11 @@ public class CartaCriaturaEspecial extends CartaCriatura {
     }
 
     @Override
+    public void validarJugada(ContextoJugada contexto) {
+        habilidad.validar(contexto);
+    }
+
+    @Override
     public void jugar(ContextoJugada contexto) {
         super.jugar(contexto);
         habilidad.aplicar(contexto);

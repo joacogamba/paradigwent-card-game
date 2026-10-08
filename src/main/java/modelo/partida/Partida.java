@@ -37,13 +37,19 @@ public class Partida {
 
     private void ejecutarJugada(Jugador jugador, Carta carta, ContextoJugada contexto) {
         validarJugada(jugador);
+        carta.validarJugada(contexto);
 
         jugador.seleccionarCarta(carta);
         carta.jugar(contexto);
+
         rondaActual.cambiarTurno();
     }
 
     private void validarJugada(Jugador jugador) {
+        if (terminoPartida()) {
+            throw new IllegalStateException("La partida ya termino");
+        }
+
         Jugador juagdorActual = rondaActual.getJugadorActual();
 
         if (jugador != juagdorActual) {
@@ -58,6 +64,12 @@ public class Partida {
     // jugarCarta sin objetivo
     public void jugarCarta(Jugador jugador, Carta carta) {
         ContextoJugada contexto = new ContextoJugada(jugador, tablero);
+        ejecutarJugada(jugador, carta, contexto);
+    }
+
+    // jugarCarta con carta del descarte objetivo
+    public void jugarCarta(Jugador jugador, Carta carta, Carta cartaDescarteObjetivo) {
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero, cartaDescarteObjetivo);
         ejecutarJugada(jugador, carta, contexto);
     }
 
@@ -113,7 +125,7 @@ public class Partida {
         }
     }
 
-    public void resolverGanadorRonda() {
+    private void resolverGanadorRonda() {
         int fuerzaTotalJugador1 = tablero.calcularFuerzaTotal(jugador1);
         int fuerzaTotalJugador2 = tablero.calcularFuerzaTotal(jugador2);
 
@@ -147,5 +159,21 @@ public class Partida {
 
     public int getNumeroRonda() {
         return numeroRonda;
+    }
+
+    public Jugador getJugadorActual() {
+        return rondaActual.getJugadorActual();
+    }
+
+    public Jugador getJugador1() {
+        return jugador1;
+    }
+
+    public Jugador getJugador2() {
+        return jugador2;
+    }
+
+    public Tablero getTablero() {
+        return tablero;
     }
 }

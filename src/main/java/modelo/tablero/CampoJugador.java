@@ -58,4 +58,8 @@ public class CampoJugador {
     public boolean contieneLinea(LineaAtaque linea) {
         return lineas.containsValue(linea);
     }
+
+    public LineaAtaque obtenerLinea(TipoAtaque tipo) {
+        return lineas.get(tipo);
+    }
 }

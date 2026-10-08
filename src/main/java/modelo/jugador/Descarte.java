@@ -20,4 +20,8 @@ public class Descarte {
         }
         return carta;
     }
+
+    public boolean contieneCarta(Carta carta) {
+        return cartas.contains(carta);
+    }
 }

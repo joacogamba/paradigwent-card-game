@@ -23,14 +23,6 @@ public class LineaAtaque {
         criaturas.add(criatura);
     }
 
-    public CartaCriatura eliminarCriatura(CartaCriatura criatura) {
-        if (!criaturas.contains(criatura)) {
-            throw new IllegalArgumentException("La criatura no se encuentra en esta linea de ataque");
-        }
-        criaturas.remove(criatura);
-        return criatura;
-    }
-
     public List<CartaCriatura> retirarTodas() {
         List<CartaCriatura> retiradas = new ArrayList<>(criaturas);
         criaturas.clear();

@@ -64,4 +64,12 @@ public class Jugador {
     public void tomarCartaDescarte(Carta carta) {
         mano.agregarCarta(descarte.sacarCarta(carta));
     }
+
+    public boolean puedeRobarCarta() {
+        return !mazo.estaVacio();
+    }
+
+    public boolean tieneCartaEnDescarte(Carta carta) {
+        return descarte.contieneCarta(carta);
+    }
 }
