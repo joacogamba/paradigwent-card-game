@@ -19,6 +19,22 @@ public class Jugador {
         this.descarte = descarte;
     }
 
+    public void prepararManoInicial() {
+        mazo.barajar();
+
+        for (int i = 0; i < 10; i++) {
+            tomarCarta();
+        }
+    }
+
+    public List<Carta> verCartasMano() {
+        return mano.getCartas();
+    }
+
+    public int cantidadCartasEnMano() {
+        return mano.cantidadCartas();
+    }
+
     public void descartarCartas(List<? extends Carta> cartas) {
         for (Carta carta : cartas) {
             descarte.agregarCarta(carta);

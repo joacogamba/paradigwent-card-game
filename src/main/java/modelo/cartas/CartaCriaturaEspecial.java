@@ -1,0 +1,19 @@
+package modelo.cartas;
+
+import modelo.efectos.Efecto;
+import modelo.partida.ContextoJugada;
+
+public class CartaCriaturaEspecial extends CartaCriatura {
+    private final Efecto habilidad;
+
+    public CartaCriaturaEspecial(String nombre, Faccion faccion, int fuerza, TipoAtaque tipoAtaque, Efecto habilidad) {
+        super(nombre, faccion, fuerza, tipoAtaque);
+        this.habilidad = habilidad;
+    }
+
+    @Override
+    public void jugar(ContextoJugada contexto) {
+        super.jugar(contexto);
+        habilidad.aplicar(contexto);
+    }
+}

@@ -18,10 +18,14 @@ public class Partida {
     private Ronda rondaActual;
     private int numeroRonda;
 
-    public void iniciarPartida() {
-        this.jugador1 = new Jugador(new Mazo(), new Mano(), new Descarte());
-        this.jugador2 = new Jugador(new Mazo(), new Mano(), new Descarte());
-        this.tablero = new Tablero();
+    public void iniciarPartida(Mazo mazo1, Mazo mazo2) {
+        this.jugador1 = new Jugador(mazo1, new Mano(), new Descarte());
+        this.jugador2 = new Jugador(mazo2, new Mano(), new Descarte());
+
+        jugador1.prepararManoInicial();
+        jugador2.prepararManoInicial();
+
+        this.tablero = new Tablero(jugador1, jugador2);
         this.rondaActual = new Ronda(jugador1, jugador2);
         this.numeroRonda = 1;
     }
@@ -31,10 +35,10 @@ public class Partida {
         numeroRonda++;
     }
 
-    private void ejecutarJugada(Jugador jugador1, Carta carta, ContextoJugada contexto) {
-        validarJugada(jugador1);
+    private void ejecutarJugada(Jugador jugador, Carta carta, ContextoJugada contexto) {
+        validarJugada(jugador);
 
-        jugador1.seleccionarCarta(carta);
+        jugador.seleccionarCarta(carta);
         carta.jugar(contexto);
         rondaActual.cambiarTurno();
     }
@@ -58,12 +62,12 @@ public class Partida {
     }
 
     // jugarCarta con criatura objetivo
-    public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador juagdorObjetivo) {
-        if (!tablero.contieneCriatura(juagdorObjetivo, criaturaObjetivo)) {
+    public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador jugadorObjetivo) {
+        if (!tablero.contieneCriatura(jugadorObjetivo, criaturaObjetivo)) {
             throw new IllegalArgumentException("La criatura objetivo no pertenece al campo de ese jugador");
         }
 
-        ContextoJugada contexto = new ContextoJugada(jugador, tablero, juagdorObjetivo, criaturaObjetivo);
+        ContextoJugada contexto = new ContextoJugada(jugador, tablero, jugadorObjetivo, criaturaObjetivo);
         ejecutarJugada(jugador, carta, contexto);
     }
 
@@ -90,6 +94,10 @@ public class Partida {
     }
 
     public void finalizarRonda() {
+        if (!rondaActual.terminoRonda()) {
+            throw new IllegalStateException("La ronda todavía no terminó");
+        }
+
         resolverGanadorRonda();
 
         List<CartaCriatura> cartasJugador1 = tablero.retirarCriaturas(jugador1);
@@ -97,6 +105,8 @@ public class Partida {
 
         List<CartaCriatura> cartasJugador2 = tablero.retirarCriaturas(jugador2);
         jugador2.descartarCartas(cartasJugador2);
+
+        tablero.limpiarClima();
 
         if (!terminoPartida()) {
             iniciarNuevaRonda();

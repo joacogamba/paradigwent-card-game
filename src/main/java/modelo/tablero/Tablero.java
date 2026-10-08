@@ -13,13 +13,14 @@ public class Tablero {
     private Jugador jugadorClimaActual;
     private final Map<Jugador, CampoJugador> campos;
 
-    public Tablero() {
+    public Tablero(Jugador jugador1, Jugador jugador2) {
         this.campos = new HashMap<>();
-    }
 
-    public void agregarCriatura(Jugador jugador, CartaCriatura criatura) {
-        CampoJugador campo = campos.get(jugador);
-        campo.agregarCriatura(criatura);
+        campos.put(jugador1, new CampoJugador());
+        campos.put(jugador2, new CampoJugador());
+
+        this.cartaClimaActual = null;
+        this.jugadorClimaActual = null;
     }
 
     public List<CartaCriatura> retirarCriaturas(Jugador jugador) {
@@ -28,8 +29,7 @@ public class Tablero {
     }
 
     public int calcularFuerzaTotal(Jugador jugador) {
-        CampoJugador campo = campos.get(jugador);
-        return campo.calcularFuerzaMilitar(cartaClimaActual);
+        return obtenerCampo(jugador).calcularFuerzaMilitar(cartaClimaActual);
     }
 
     public void jugarCriatura(Jugador jugador, CartaCriatura criatura) {
@@ -47,8 +47,7 @@ public class Tablero {
     }
 
     public CartaCriatura retirarCriatura(Jugador jugador, CartaCriatura criatura) {
-        CampoJugador campo = campos.get(jugador);
-        return campo.retirarCriatura(criatura);
+        return obtenerCampo(jugador).retirarCriatura(criatura);
     }
 
     public boolean contieneCriatura(Jugador jugador, CartaCriatura criatura) {
@@ -76,5 +75,14 @@ public class Tablero {
 
         cartaClimaActual = null;
         jugadorClimaActual = null;
+    }
+
+    private CampoJugador obtenerCampo(Jugador jugador) {
+        CampoJugador campo = campos.get(jugador);
+
+        if (campo == null) {
+            throw new IllegalArgumentException("El jugador no pertenece al tablero");
+        }
+        return campo;
     }
 }

@@ -1,0 +1,40 @@
+{
+  "faccion": "REINOS_DEL_NORTE",
+  "cartas": [
+    {"id":"RN001","tipo":"CRIATURA","nombre":"Soldado de Temeria","tipoAtaque":"CUERPO_A_CUERPO","fuerza":4},
+    {"id":"RN002","tipo":"CRIATURA","nombre":"Espadachín de Redania","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5},
+    {"id":"RN003","tipo":"CRIATURA","nombre":"Lancero del Norte","tipoAtaque":"CUERPO_A_CUERPO","fuerza":3},
+    {"id":"RN004","tipo":"CRIATURA","nombre":"Guardia Real","tipoAtaque":"CUERPO_A_CUERPO","fuerza":6},
+    {"id":"RN005","tipo":"CRIATURA","nombre":"Infante de Aedirn","tipoAtaque":"CUERPO_A_CUERPO","fuerza":3},
+    {"id":"RN006","tipo":"CRIATURA","nombre":"Mercenario de Kaedwen","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5},
+    {"id":"RN007","tipo":"CRIATURA","nombre":"Defensor de la Frontera","tipoAtaque":"CUERPO_A_CUERPO","fuerza":4},
+    {"id":"RN008","tipo":"CRIATURA","nombre":"Caballero de Temeria","tipoAtaque":"CUERPO_A_CUERPO","fuerza":7},
+    {"id":"RN009","tipo":"CRIATURA","nombre":"Veterano del Norte","tipoAtaque":"CUERPO_A_CUERPO","fuerza":6},
+
+    {"id":"RN010","tipo":"CRIATURA","nombre":"Arquero de Redania","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"RN011","tipo":"CRIATURA","nombre":"Ballestero de Temeria","tipoAtaque":"DISTANCIA","fuerza":5},
+    {"id":"RN012","tipo":"CRIATURA","nombre":"Tirador de Kaedwen","tipoAtaque":"DISTANCIA","fuerza":3},
+    {"id":"RN013","tipo":"CRIATURA","nombre":"Arquera de Aedirn","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"RN014","tipo":"CRIATURA","nombre":"Explorador del Norte","tipoAtaque":"DISTANCIA","fuerza":2},
+    {"id":"RN015","tipo":"CRIATURA","nombre":"Mago de Batalla","tipoAtaque":"DISTANCIA","fuerza":7},
+    {"id":"RN016","tipo":"CRIATURA","nombre":"Cazador del Bosque","tipoAtaque":"DISTANCIA","fuerza":5},
+
+    {"id":"RN017","tipo":"CRIATURA","nombre":"Catapulta Ligera","tipoAtaque":"ASEDIO","fuerza":4},
+    {"id":"RN018","tipo":"CRIATURA","nombre":"Catapulta Pesada","tipoAtaque":"ASEDIO","fuerza":7},
+    {"id":"RN019","tipo":"CRIATURA","nombre":"Trabuquete Real","tipoAtaque":"ASEDIO","fuerza":8},
+    {"id":"RN020","tipo":"CRIATURA","nombre":"Balista del Norte","tipoAtaque":"ASEDIO","fuerza":5},
+    {"id":"RN021","tipo":"CRIATURA","nombre":"Torre de Asedio","tipoAtaque":"ASEDIO","fuerza":6},
+    {"id":"RN022","tipo":"CRIATURA","nombre":"Mortero de Temeria","tipoAtaque":"ASEDIO","fuerza":4},
+    {"id":"RN023","tipo":"CRIATURA","nombre":"Artillería de Kaedwen","tipoAtaque":"ASEDIO","fuerza":7},
+
+    {"id":"RN024","tipo":"CRIATURA_ESPECIAL","nombre":"Abanderado del Norte","tipoAtaque":"CUERPO_A_CUERPO","fuerza":4,"habilidad":"DUPLICAR_FUERZA_LINEA"},
+    {"id":"RN025","tipo":"CRIATURA_ESPECIAL","nombre":"Agente de Inteligencia","tipoAtaque":"DISTANCIA","fuerza":2,"habilidad":"ROBAR_CARTAS"},
+
+    {"id":"RN026","tipo":"EFECTO","nombre":"Orden de Exterminio","efecto":"ELIMINAR_CARTA"},
+    {"id":"RN027","tipo":"EFECTO","nombre":"Llamado de Refuerzos","efecto":"RESUCITAR_CARTA"},
+
+    {"id":"RN028","tipo":"CLIMA","nombre":"Escarcha","efecto":"ESCARCHA"},
+    {"id":"RN029","tipo":"CLIMA","nombre":"Niebla","efecto":"NIEBLA"},
+    {"id":"RN030","tipo":"CLIMA","nombre":"Despejado","efecto":"DESPEJADO"}
+  ]
+}
