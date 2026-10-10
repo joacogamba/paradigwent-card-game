@@ -13,55 +13,56 @@ public class FabricaCartas {
     }
 
     public Carta crearCarta(JsonObject datos, Faccion faccion) {
+        String id = datos.get("id").getAsString();
         String tipo = datos.get("tipo").getAsString();
         String nombre = datos.get("nombre").getAsString();
 
         switch (tipo) {
 
             case "CRIATURA":
-                return crearCriatura(datos, nombre, faccion);
+                return crearCriatura(datos, id, nombre, faccion);
 
             case "CRIATURA_ESPECIAL":
-                return crearCriaturaEspecial(datos, nombre, faccion);
+                return crearCriaturaEspecial(datos, id, nombre, faccion);
 
             case "EFECTO":
-                return crearCartaEfecto(datos, nombre, faccion);
+                return crearCartaEfecto(datos, id, nombre, faccion);
 
             case "CLIMA":
-                return crearCartaClima(datos, nombre, faccion);
+                return crearCartaClima(datos, id, nombre, faccion);
 
             default:
                 throw new IllegalArgumentException("Tipo de carta desconocido: " + tipo);
         }
     }
 
-    private Carta crearCriatura(JsonObject datos, String nombre, Faccion faccion) {
+    private Carta crearCriatura(JsonObject datos, String id, String nombre, Faccion faccion) {
         int fuerza = datos.get("fuerza").getAsInt();
         TipoAtaque ataque = TipoAtaque.valueOf(datos.get("tipoAtaque").getAsString());
 
-        return new CartaCriatura( nombre, faccion, fuerza, ataque);
+        return new CartaCriatura(id, nombre, faccion, fuerza, ataque);
     }
 
-    private Carta crearCriaturaEspecial(JsonObject datos, String nombre, Faccion faccion) {
+    private Carta crearCriaturaEspecial(JsonObject datos, String id, String nombre, Faccion faccion) {
         int fuerza = datos.get("fuerza").getAsInt();
         TipoAtaque ataque = TipoAtaque.valueOf(datos.get("tipoAtaque").getAsString());
         String nombreHabilidad = datos.get("habilidad").getAsString();
         Efecto habilidad = fabricaEfectos.crearEfecto(nombreHabilidad);
 
-        return new CartaCriaturaEspecial(nombre, faccion, fuerza, ataque, habilidad);
+        return new CartaCriaturaEspecial(id, nombre, faccion, fuerza, ataque, habilidad);
     }
 
-    private Carta crearCartaEfecto(JsonObject datos, String nombre, Faccion faccion) {
+    private Carta crearCartaEfecto(JsonObject datos, String id, String nombre, Faccion faccion) {
         String nombreEfecto = datos.get("efecto").getAsString();
         Efecto efecto = fabricaEfectos.crearEfecto(nombreEfecto);
 
-        return new CartaEfecto(nombre, faccion, efecto);
+        return new CartaEfecto(id, nombre, faccion, efecto);
     }
 
-    private Carta crearCartaClima(JsonObject datos, String nombre, Faccion faccion) {
+    private Carta crearCartaClima(JsonObject datos, String id, String nombre, Faccion faccion) {
         String nombreClima = datos.get("efecto").getAsString();
         EfectoClima clima = fabricaEfectos.crearClima(nombreClima);
 
-        return new CartaClima(nombre, faccion, clima);
+        return new CartaClima(id, nombre, faccion, clima);
     }
 }

@@ -6,8 +6,8 @@ import modelo.partida.ContextoJugada;
 public class CartaCriaturaEspecial extends CartaCriatura {
     private final Efecto habilidad;
 
-    public CartaCriaturaEspecial(String nombre, Faccion faccion, int fuerza, TipoAtaque tipoAtaque, Efecto habilidad) {
-        super(nombre, faccion, fuerza, tipoAtaque);
+    public CartaCriaturaEspecial(String id, String nombre, Faccion faccion, int fuerza, TipoAtaque tipoAtaque, Efecto habilidad) {
+        super(id, nombre, faccion, fuerza, tipoAtaque);
         this.habilidad = habilidad;
     }
 

@@ -23,7 +23,7 @@
             <HBox fx:id="cuerpoJ1" layoutX="93.0" layoutY="415.0" prefHeight="91.0" prefWidth="496.0" />
             <HBox fx:id="distanciaJ1" layoutX="93.0" layoutY="516.0" prefHeight="99.0" prefWidth="502.0" />
             <HBox fx:id="asedioJ1" layoutX="93.0" layoutY="625.0" prefHeight="99.0" prefWidth="496.0" />
-            <HBox layoutX="14.0" layoutY="758.0" prefHeight="133.0" prefWidth="663.0" />
+            <HBox fx:id="manoJugador" layoutX="14.0" layoutY="758.0" minWidth="663.0" minHeight="133.0" prefWidth="663.0" prefHeight="133.0" maxWidth="663.0" maxHeight="133.0" spacing="5.0" />
             <Button fx:id="botonPasar" layoutX="683.0" layoutY="855.0" mnemonicParsing="false" onAction="#pasarTurno" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" text="PASAR" />
             <Label fx:id="labelRonda" layoutX="32.0" layoutY="13.0" prefHeight="38.0" prefWidth="70.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Ronda 1" />
             <Label fx:id="labelTurno" layoutX="20.0" layoutY="48.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Turno: Jugador 1" />

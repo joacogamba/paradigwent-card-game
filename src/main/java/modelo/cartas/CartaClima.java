@@ -6,8 +6,8 @@ import modelo.partida.ContextoJugada;
 public class CartaClima extends Carta {
     private final EfectoClima efecto;
 
-    public CartaClima(String nombre, Faccion faccion, EfectoClima efecto) {
-        super(nombre, faccion);
+    public CartaClima(String id, String nombre, Faccion faccion, EfectoClima efecto) {
+        super(id, nombre, faccion);
         this.efecto = efecto;
     }
 

@@ -8,8 +8,8 @@ import java.util.List;
 public class CartaEfecto extends Carta {
     private final Efecto efecto;
 
-    public CartaEfecto(String nombre, Faccion faccion, Efecto efecto) {
-        super(nombre, faccion);
+    public CartaEfecto(String id, String nombre, Faccion faccion, Efecto efecto) {
+        super(id, nombre, faccion);
         this.efecto = efecto;
     }
 

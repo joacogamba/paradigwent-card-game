@@ -8,8 +8,8 @@ public class CartaCriatura extends Carta {
     private int fuerza;
     private final TipoAtaque tipoAtaque;
 
-    public CartaCriatura(String nombre, Faccion faccion, int fuerza, TipoAtaque tipoAtaque) {
-        super(nombre, faccion);
+    public CartaCriatura(String id, String nombre, Faccion faccion, int fuerza, TipoAtaque tipoAtaque) {
+        super(id, nombre, faccion);
         this.fuerza = fuerza;
         this.tipoAtaque = tipoAtaque;
     }

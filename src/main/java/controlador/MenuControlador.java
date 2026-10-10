@@ -35,21 +35,23 @@ public class MenuControlador {
         Partida partida = new Partida();
         partida.iniciarPartida(mazo1, mazo2);
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Tablero.fxml"));
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/Tablero.fxml")
+        );
         Parent raiz = loader.load();
 
         TableroControlador controlador = loader.getController();
-        controlador.setPartida(partida);
 
-        Stage stage = (Stage) ((Node) evento.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) evento.getSource())
+                .getScene().getWindow();
+
         Scene escenaTablero = new Scene(raiz);
 
         stage.setScene(escenaTablero);
         stage.setResizable(true);
         stage.setMaximized(true);
 
-        System.out.println("Jugador 1: " + faccion1);
-        System.out.println("Jugador 2: " + faccion2);
+        controlador.setPartida(partida);
     }
 
     @FXML
