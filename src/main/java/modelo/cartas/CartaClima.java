@@ -8,6 +8,7 @@ public class CartaClima extends Carta {
 
     public CartaClima(String id, String nombre, Faccion faccion, EfectoClima efecto) {
         super(id, nombre, faccion);
+        validarDatoObligatorio(efecto, "El efecto de clima");
         this.efecto = efecto;
     }
 

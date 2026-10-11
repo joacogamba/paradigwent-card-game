@@ -31,12 +31,26 @@ public class Partida {
     }
 
     public void iniciarNuevaRonda() {
+        if (terminoPartida()) {
+            throw new IllegalStateException("La partida ya termino");
+        }
+        if (!rondaActual.terminoRonda()) {
+            throw new IllegalStateException("La ronda todavía no terminó");
+        }
+
+        // El segundo pase resuelve y limpia la ronda antes de llegar a esta transición.
         rondaActual = new Ronda(jugador1, jugador2);
         numeroRonda++;
     }
 
     private void ejecutarJugada(Jugador jugador, Carta carta, ContextoJugada contexto) {
         validarJugada(jugador);
+        if (carta == null) {
+            throw new IllegalArgumentException("La carta no puede ser nula");
+        }
+        if (!jugador.verCartasMano().contains(carta)) {
+            throw new IllegalArgumentException("La carta no esta en la mano");
+        }
         carta.validarJugada(contexto);
 
         jugador.seleccionarCarta(carta);
@@ -75,6 +89,9 @@ public class Partida {
 
     // jugarCarta con criatura objetivo
     public void jugarCarta(Jugador jugador, Carta carta, CartaCriatura criaturaObjetivo, Jugador jugadorObjetivo) {
+        if (criaturaObjetivo == null) {
+            throw new IllegalArgumentException("La criatura objetivo no puede ser nula");
+        }
         if (!tablero.contieneCriatura(jugadorObjetivo, criaturaObjetivo)) {
             throw new IllegalArgumentException("La criatura objetivo no pertenece al campo de ese jugador");
         }
@@ -106,6 +123,9 @@ public class Partida {
     }
 
     public void finalizarRonda() {
+        if (terminoPartida()) {
+            throw new IllegalStateException("La partida ya termino");
+        }
         if (!rondaActual.terminoRonda()) {
             throw new IllegalStateException("La ronda todavía no terminó");
         }

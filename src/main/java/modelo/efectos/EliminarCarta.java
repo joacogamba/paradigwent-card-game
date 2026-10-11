@@ -3,10 +3,16 @@ package modelo.efectos;
 import modelo.cartas.CartaCriatura;
 import modelo.jugador.Jugador;
 import modelo.partida.ContextoJugada;
+import modelo.partida.TipoObjetivo;
 
 import java.util.List;
 
 public class EliminarCarta implements Efecto {
+    @Override
+    public TipoObjetivo getTipoObjetivo() {
+        return TipoObjetivo.CRIATURA;
+    }
+
     @Override
     public void validar(ContextoJugada contexto) {
         contexto.getCriaturaObjetivo();

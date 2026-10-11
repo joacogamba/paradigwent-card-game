@@ -31,6 +31,10 @@ public class Jugador {
         return mano.getCartas();
     }
 
+    public List<Carta> verCartasDescarte() {
+        return descarte.verCartas();
+    }
+
     public int cantidadCartasEnMano() {
         return mano.cantidadCartas();
     }

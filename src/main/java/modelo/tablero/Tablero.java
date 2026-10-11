@@ -33,6 +33,10 @@ public class Tablero {
         return obtenerCampo(jugador).calcularFuerzaMilitar(cartaClimaActual);
     }
 
+    public CartaClima getCartaClimaActual() {
+        return cartaClimaActual;
+    }
+
     public void jugarCriatura(Jugador jugador, CartaCriatura criatura) {
         CampoJugador campo = campos.get(jugador);
         campo.agregarCriatura(criatura);

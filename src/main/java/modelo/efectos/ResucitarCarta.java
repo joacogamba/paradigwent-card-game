@@ -2,8 +2,14 @@ package modelo.efectos;
 
 import modelo.cartas.Carta;
 import modelo.partida.ContextoJugada;
+import modelo.partida.TipoObjetivo;
 
 public class ResucitarCarta implements Efecto {
+    @Override
+    public TipoObjetivo getTipoObjetivo() {
+        return TipoObjetivo.CARTA_DESCARTE;
+    }
+
     @Override
     public void validar(ContextoJugada contexto) {
         Carta carta = contexto.getCartaDescarteObjetivo();

@@ -10,6 +10,7 @@ public class CartaCriatura extends Carta {
 
     public CartaCriatura(String id, String nombre, Faccion faccion, int fuerza, TipoAtaque tipoAtaque) {
         super(id, nombre, faccion);
+        validarDatoObligatorio(tipoAtaque, "El tipo de ataque");
         this.fuerza = fuerza;
         this.tipoAtaque = tipoAtaque;
     }

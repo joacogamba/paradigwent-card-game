@@ -1,8 +1,14 @@
 package modelo.efectos;
 
 import modelo.partida.ContextoJugada;
+import modelo.partida.TipoObjetivo;
 
 public class RobarCartas implements Efecto {
+    @Override
+    public TipoObjetivo getTipoObjetivo() {
+        return TipoObjetivo.NINGUNO;
+    }
+
     @Override
     public void validar(ContextoJugada contexto) {
         if (!contexto.getJugador().puedeRobarCarta()) {

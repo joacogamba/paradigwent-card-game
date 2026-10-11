@@ -1,6 +1,7 @@
 package modelo.cartas;
 
 import modelo.partida.ContextoJugada;
+import modelo.partida.TipoObjetivo;
 
 public abstract class Carta {
     private final String id;
@@ -8,9 +9,21 @@ public abstract class Carta {
     private final Faccion faccion;
 
     public Carta(String id, String nombre, Faccion faccion) {
+        validarDatoObligatorio(id, "El identificador");
+        validarDatoObligatorio(nombre, "El nombre");
+        validarDatoObligatorio(faccion, "La facción");
+        if (id.isBlank() || nombre.isBlank()) {
+            throw new IllegalArgumentException("El identificador y el nombre no pueden estar vacíos");
+        }
         this.id = id;
         this.nombre = nombre;
         this.faccion = faccion;
+    }
+
+    protected static void validarDatoObligatorio(Object dato, String nombreDato) {
+        if (dato == null) {
+            throw new IllegalArgumentException(nombreDato + " no puede ser nulo");
+        }
     }
 
     public String getId() { return id; }
@@ -24,6 +37,10 @@ public abstract class Carta {
     }
 
     public abstract void jugar(ContextoJugada contexto);
+
+    public TipoObjetivo getTipoObjetivo() {
+        return TipoObjetivo.NINGUNO;
+    }
 
     public void validarJugada(ContextoJugada contexto) {}
 }

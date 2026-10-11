@@ -2,6 +2,7 @@ package modelo.jugador;
 
 import modelo.cartas.Carta;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Descarte {
     private final ArrayList<Carta> cartas;
@@ -23,5 +24,9 @@ public class Descarte {
 
     public boolean contieneCarta(Carta carta) {
         return cartas.contains(carta);
+    }
+
+    public List<Carta> verCartas() {
+        return List.copyOf(cartas);
     }
 }

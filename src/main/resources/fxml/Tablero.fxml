@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
@@ -8,7 +9,11 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="905.0" prefWidth="781.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.TableroControlador">
+<StackPane fx:id="contenedorTablero" minWidth="0.0" minHeight="0.0" prefWidth="781.0" prefHeight="700.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.TableroControlador">
+   <children>
+      <Group>
+         <children>
+<StackPane fx:id="contenidoTablero" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="905.0" prefWidth="781.0">
    <children>
       <ImageView fitHeight="905.0" fitWidth="781.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -17,6 +22,10 @@
       </ImageView>
       <Pane fx:id="capaTablero" prefHeight="862.0" prefWidth="781.0">
          <children>
+            <Label fx:id="labelClima" layoutX="610.0" layoutY="105.0" prefWidth="155.0" wrapText="true" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" text="Sin clima activo" />
+            <ImageView fx:id="imagenClima" layoutX="630.0" layoutY="190.0" fitWidth="110.0" fitHeight="180.0" preserveRatio="true" smooth="true" visible="false" />
+            <Label fx:id="labelSeleccion" layoutX="610.0" layoutY="395.0" prefWidth="155.0" prefHeight="160.0" wrapText="true" visible="false" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" />
+            <Button fx:id="botonCancelarSeleccion" layoutX="610.0" layoutY="565.0" prefWidth="155.0" visible="false" onAction="#cancelarSeleccion" text="CANCELAR" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" />
             <HBox fx:id="asedioJ2" layoutX="93.0" layoutY="87.0" prefHeight="91.0" prefWidth="496.0" />
             <HBox fx:id="distanciaJ2" layoutX="93.0" layoutY="193.0" prefHeight="99.0" prefWidth="496.0" />
             <HBox fx:id="cuerpoJ2" layoutX="93.0" layoutY="301.0" prefHeight="99.0" prefWidth="496.0" />
@@ -32,5 +41,10 @@
             <Label fx:id="labelFuerzaJ1" layoutX="527.0" layoutY="22.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Fuerza J1: 0" />
             <Label fx:id="labelFuerzaJ2" layoutX="527.0" layoutY="48.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Fuerza J2: 0" />
          </children></Pane>
+   </children>
+</StackPane>
+
+         </children>
+      </Group>
    </children>
 </StackPane>
