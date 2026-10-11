@@ -11,6 +11,10 @@ public class LineaAtaque {
     private final TipoAtaque tipo;
     private final List<CartaCriatura> criaturas;
 
+    public List<CartaCriatura> verCriaturas() {
+        return List.copyOf(criaturas);
+    }
+
     public LineaAtaque(TipoAtaque tipo) {
         this.tipo = tipo;
         this.criaturas = new ArrayList<>();

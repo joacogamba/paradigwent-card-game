@@ -1,6 +1,7 @@
 package controlador;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -9,8 +10,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 
 import modelo.cartas.Carta;
+import modelo.cartas.CartaCriatura;
+import modelo.cartas.TipoAtaque;
 import modelo.jugador.Jugador;
 import modelo.partida.Partida;
+import modelo.tablero.LineaAtaque;
 
 public class TableroControlador {
     @FXML
@@ -31,6 +35,18 @@ public class TableroControlador {
     private Label labelFuerzaJ2;
     @FXML
     private Button botonPasar;
+    @FXML
+    private HBox asedioJ2;
+    @FXML
+    private HBox distanciaJ2;
+    @FXML
+    private HBox cuerpoJ2;
+    @FXML
+    private HBox cuerpoJ1;
+    @FXML
+    private HBox distanciaJ1;
+    @FXML
+    private HBox asedioJ1;
     private Partida partida;
 
     public void setPartida(Partida partida) {
@@ -49,26 +65,116 @@ public class TableroControlador {
         actualizarVista();
     }
 
+    private void mostrarMensaje(String titulo, String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
+
+    private void jugarCartaSeleccionada(Carta carta) {
+        if (partida.terminoPartida()) {
+            return;
+        }
+
+        if (!(carta instanceof CartaCriatura)) {
+            mostrarMensaje(
+                    "Carta no implementada",
+                    "Por ahora solo se pueden jugar criaturas."
+            );
+            return;
+        }
+
+        Jugador jugadorActual = partida.getJugadorActual();
+
+        try {
+            partida.jugarCarta(jugadorActual, carta);
+            actualizarVista();
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            mostrarMensaje("No se pudo jugar la carta", e.getMessage());
+        }
+    }
+
+    private void mostrarMano(Jugador jugador) {
+        manoJugador.getChildren().clear();
+
+        for (Carta carta : jugador.verCartasMano()) {
+            String ruta = CatalogoImagenes.obtenerRuta(carta);
+            var recurso = getClass().getResource(ruta);
+
+            if (recurso == null) {
+                System.err.println("No se encontró la imagen: " + ruta);
+                continue;
+            }
+
+            Image imagen = new Image(recurso.toExternalForm());
+            ImageView vistaCarta = new ImageView(imagen);
+
+            vistaCarta.setFitWidth(60);
+            vistaCarta.setFitHeight(105);
+            vistaCarta.setPreserveRatio(true);
+            vistaCarta.setSmooth(true);
+            vistaCarta.setCursor(javafx.scene.Cursor.HAND);
+
+            vistaCarta.setOnMouseClicked(event -> jugarCartaSeleccionada(carta));
+
+            manoJugador.getChildren().add(vistaCarta);
+        }
+    }
+    private void mostrarLinea(Jugador jugador, TipoAtaque tipo, HBox contenedor) {
+        contenedor.getChildren().clear();
+
+        LineaAtaque linea = partida.getTablero().obtenerLinea(jugador, tipo);
+
+        for (CartaCriatura criatura : linea.verCriaturas()) {
+            String ruta = CatalogoImagenes.obtenerRuta(criatura);
+            var recurso = getClass().getResource(ruta);
+
+            if (recurso == null) {
+                System.err.println("No se encontró la imagen: " + ruta);
+                continue;
+            }
+
+            Image imagen = new Image(recurso.toExternalForm());
+            ImageView vistaCarta = new ImageView(imagen);
+
+            vistaCarta.setFitWidth(45);
+            vistaCarta.setFitHeight(65);
+            vistaCarta.setPreserveRatio(true);
+            vistaCarta.setSmooth(true);
+
+            contenedor.getChildren().add(vistaCarta);
+        }
+    }
+
     private void actualizarVista() {
         labelRonda.setText("Ronda: " + partida.getNumeroRonda());
 
-        labelVidasJ1.setText(
-                "Jugador 1: " + partida.getJugador1().verVidas() + " vidas"
-        );
+        labelVidasJ1.setText("Jugador 1: " + partida.getJugador1().verVidas() + " vidas");
 
-        labelVidasJ2.setText(
-                "Jugador 2: " + partida.getJugador2().verVidas() + " vidas"
-        );
+        labelVidasJ2.setText("Jugador 2: " + partida.getJugador2().verVidas() + " vidas");
 
-        int fuerzaJ1 = partida.getTablero()
-                .calcularFuerzaTotal(partida.getJugador1());
+        int fuerzaJ1 = partida.getTablero().calcularFuerzaTotal(partida.getJugador1());
 
-        int fuerzaJ2 = partida.getTablero()
-                .calcularFuerzaTotal(partida.getJugador2());
+        int fuerzaJ2 = partida.getTablero().calcularFuerzaTotal(partida.getJugador2());
 
         labelFuerzaJ1.setText("Fuerza: " + fuerzaJ1);
         labelFuerzaJ2.setText("Fuerza: " + fuerzaJ2);
+        // Líneas del jugador 1.
+        mostrarLinea(partida.getJugador1(), TipoAtaque.CUERPO_A_CUERPO, cuerpoJ1);
 
+        mostrarLinea(partida.getJugador1(), TipoAtaque.DISTANCIA, distanciaJ1);
+
+        mostrarLinea(partida.getJugador1(), TipoAtaque.ASEDIO, asedioJ1);
+
+        // Líneas del jugador 2.
+        mostrarLinea(partida.getJugador2(), TipoAtaque.CUERPO_A_CUERPO, cuerpoJ2);
+
+        mostrarLinea(partida.getJugador2(), TipoAtaque.DISTANCIA, distanciaJ2);
+
+        mostrarLinea(partida.getJugador2(), TipoAtaque.ASEDIO, asedioJ2);
         mostrarMano(partida.getJugadorActual());
 
         if (partida.terminoPartida()) {
@@ -85,25 +191,5 @@ public class TableroControlador {
             labelTurno.setText("Turno: Jugador 2");
         }
     }
-    private void mostrarMano(Jugador jugador) {
-        manoJugador.getChildren().clear();
-        for (Carta carta : jugador.verCartasMano()) {
-            String ruta = CatalogoImagenes.obtenerRuta(carta);
-            var recurso = getClass().getResource(ruta);
 
-            if (recurso == null) {
-                System.err.println("No se encontró la imagen: " + ruta);
-                continue;
-            }
-
-            Image imagen = new Image(recurso.toExternalForm());
-            ImageView vistaCarta = new ImageView(imagen);
-            vistaCarta.setFitWidth(60);
-            vistaCarta.setFitHeight(105);
-            vistaCarta.setPreserveRatio(true);
-            vistaCarta.setSmooth(true);
-
-            manoJugador.getChildren().add(vistaCarta);
-        }
-    }
 }
