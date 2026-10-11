@@ -1,0 +1,40 @@
+{
+  "faccion": "NILFGAARD",
+  "cartas": [
+    {"id":"NI001","tipo":"CRIATURA","nombre":"Legionario Imperial","tipoAtaque":"CUERPO_A_CUERPO","fuerza":4},
+    {"id":"NI002","tipo":"CRIATURA","nombre":"Espadachín de Nilfgaard","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5},
+    {"id":"NI003","tipo":"CRIATURA","nombre":"Guardia del Emperador","tipoAtaque":"CUERPO_A_CUERPO","fuerza":6},
+    {"id":"NI004","tipo":"CRIATURA","nombre":"Lancero de Vicovaro","tipoAtaque":"CUERPO_A_CUERPO","fuerza":3},
+    {"id":"NI005","tipo":"CRIATURA","nombre":"Caballero de Alba","tipoAtaque":"CUERPO_A_CUERPO","fuerza":7},
+    {"id":"NI006","tipo":"CRIATURA","nombre":"Infante de Ebbing","tipoAtaque":"CUERPO_A_CUERPO","fuerza":3},
+    {"id":"NI007","tipo":"CRIATURA","nombre":"Veterano del Imperio","tipoAtaque":"CUERPO_A_CUERPO","fuerza":6},
+    {"id":"NI008","tipo":"CRIATURA","nombre":"Oficial de la Guardia Negra","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5},
+    {"id":"NI009","tipo":"CRIATURA","nombre":"Paladín del Sol","tipoAtaque":"CUERPO_A_CUERPO","fuerza":7},
+
+    {"id":"NI010","tipo":"CRIATURA","nombre":"Ballestero Imperial","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"NI011","tipo":"CRIATURA","nombre":"Arquero de Vicovaro","tipoAtaque":"DISTANCIA","fuerza":3},
+    {"id":"NI012","tipo":"CRIATURA","nombre":"Explorador de Ebbing","tipoAtaque":"DISTANCIA","fuerza":2},
+    {"id":"NI013","tipo":"CRIATURA","nombre":"Tirador de la Guardia Negra","tipoAtaque":"DISTANCIA","fuerza":5},
+    {"id":"NI014","tipo":"CRIATURA","nombre":"Maga Imperial","tipoAtaque":"DISTANCIA","fuerza":7},
+    {"id":"NI015","tipo":"CRIATURA","nombre":"Cazador de Fronteras","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"NI016","tipo":"CRIATURA","nombre":"Arquera de Nazair","tipoAtaque":"DISTANCIA","fuerza":5},
+
+    {"id":"NI017","tipo":"CRIATURA","nombre":"Catapulta Imperial","tipoAtaque":"ASEDIO","fuerza":7},
+    {"id":"NI018","tipo":"CRIATURA","nombre":"Balista de Nilfgaard","tipoAtaque":"ASEDIO","fuerza":5},
+    {"id":"NI019","tipo":"CRIATURA","nombre":"Trabuquete de Vicovaro","tipoAtaque":"ASEDIO","fuerza":8},
+    {"id":"NI020","tipo":"CRIATURA","nombre":"Torre de Asedio Imperial","tipoAtaque":"ASEDIO","fuerza":6},
+    {"id":"NI021","tipo":"CRIATURA","nombre":"Mortero de Ebbing","tipoAtaque":"ASEDIO","fuerza":4},
+    {"id":"NI022","tipo":"CRIATURA","nombre":"Artillería del Sol","tipoAtaque":"ASEDIO","fuerza":7},
+    {"id":"NI023","tipo":"CRIATURA","nombre":"Ingenieros de Asedio","tipoAtaque":"ASEDIO","fuerza":4},
+
+    {"id":"NI024","tipo":"CRIATURA_ESPECIAL","nombre":"Mariscal de Nilfgaard","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5,"habilidad":"DUPLICAR_FUERZA_LINEA"},
+    {"id":"NI025","tipo":"CRIATURA_ESPECIAL","nombre":"Hechicero Imperial","tipoAtaque":"DISTANCIA","fuerza":2,"habilidad":"DUPLICAR_FUERZA_CRIATURA"},
+
+    {"id":"NI026","tipo":"EFECTO","nombre":"Decreto Imperial","efecto":"ELIMINAR_CARTA"},
+    {"id":"NI027","tipo":"EFECTO","nombre":"Refuerzos del Imperio","efecto":"RESUCITAR_CARTA"},
+
+    {"id":"NI028","tipo":"CLIMA","nombre":"Escarcha del Norte","efecto":"ESCARCHA"},
+    {"id":"NI029","tipo":"CLIMA","nombre":"Lluvia de la Campaña","efecto":"LLUVIA"},
+    {"id":"NI030","tipo":"CLIMA","nombre":"Cielos Claros","efecto":"DESPEJADO"}
+  ]
+}

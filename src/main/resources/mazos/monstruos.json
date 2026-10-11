@@ -1,0 +1,40 @@
+{
+  "faccion": "MONSTRUOS",
+  "cartas": [
+    {"id":"MO001","tipo":"CRIATURA","nombre":"Necrófago Hambriento","tipoAtaque":"CUERPO_A_CUERPO","fuerza":3},
+    {"id":"MO002","tipo":"CRIATURA","nombre":"Ghoul de la Cripta","tipoAtaque":"CUERPO_A_CUERPO","fuerza":4},
+    {"id":"MO003","tipo":"CRIATURA","nombre":"Alghoul Salvaje","tipoAtaque":"CUERPO_A_CUERPO","fuerza":6},
+    {"id":"MO004","tipo":"CRIATURA","nombre":"Hombre Lobo","tipoAtaque":"CUERPO_A_CUERPO","fuerza":7},
+    {"id":"MO005","tipo":"CRIATURA","nombre":"Nekker del Pantano","tipoAtaque":"CUERPO_A_CUERPO","fuerza":2},
+    {"id":"MO006","tipo":"CRIATURA","nombre":"Bruxa Nocturna","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5},
+    {"id":"MO007","tipo":"CRIATURA","nombre":"Endriaga Guerrera","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5},
+    {"id":"MO008","tipo":"CRIATURA","nombre":"Demonio del Bosque","tipoAtaque":"CUERPO_A_CUERPO","fuerza":8},
+    {"id":"MO009","tipo":"CRIATURA","nombre":"Gólem de Piedra","tipoAtaque":"CUERPO_A_CUERPO","fuerza":7},
+
+    {"id":"MO010","tipo":"CRIATURA","nombre":"Arpía de los Acantilados","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"MO011","tipo":"CRIATURA","nombre":"Sirena de las Profundidades","tipoAtaque":"DISTANCIA","fuerza":5},
+    {"id":"MO012","tipo":"CRIATURA","nombre":"Espectro Errante","tipoAtaque":"DISTANCIA","fuerza":3},
+    {"id":"MO013","tipo":"CRIATURA","nombre":"Banshee del Cementerio","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"MO014","tipo":"CRIATURA","nombre":"Súcubo del Bosque","tipoAtaque":"DISTANCIA","fuerza":6},
+    {"id":"MO015","tipo":"CRIATURA","nombre":"Arpía de la Tormenta","tipoAtaque":"DISTANCIA","fuerza":4},
+    {"id":"MO016","tipo":"CRIATURA","nombre":"Espectro del Lago","tipoAtaque":"DISTANCIA","fuerza":5},
+
+    {"id":"MO017","tipo":"CRIATURA","nombre":"Cíclope de la Montaña","tipoAtaque":"ASEDIO","fuerza":8},
+    {"id":"MO018","tipo":"CRIATURA","nombre":"Troll de las Cavernas","tipoAtaque":"ASEDIO","fuerza":7},
+    {"id":"MO019","tipo":"CRIATURA","nombre":"Gigante de Hielo","tipoAtaque":"ASEDIO","fuerza":9},
+    {"id":"MO020","tipo":"CRIATURA","nombre":"Elemental de Tierra","tipoAtaque":"ASEDIO","fuerza":6},
+    {"id":"MO021","tipo":"CRIATURA","nombre":"Bestia de las Ruinas","tipoAtaque":"ASEDIO","fuerza":5},
+    {"id":"MO022","tipo":"CRIATURA","nombre":"Troll Lanzarrocas","tipoAtaque":"ASEDIO","fuerza":6},
+    {"id":"MO023","tipo":"CRIATURA","nombre":"Elemental de Fuego","tipoAtaque":"ASEDIO","fuerza":7},
+
+    {"id":"MO024","tipo":"CRIATURA_ESPECIAL","nombre":"Señor de la Cacería","tipoAtaque":"CUERPO_A_CUERPO","fuerza":5,"habilidad":"DUPLICAR_FUERZA_LINEA"},
+    {"id":"MO025","tipo":"CRIATURA_ESPECIAL","nombre":"Bruja del Aquelarre","tipoAtaque":"DISTANCIA","fuerza":3,"habilidad":"ROBAR_CARTAS"},
+
+    {"id":"MO026","tipo":"EFECTO","nombre":"Devorar al Caído","efecto":"RESUCITAR_CARTA"},
+    {"id":"MO027","tipo":"EFECTO","nombre":"Caza Implacable","efecto":"ELIMINAR_CARTA"},
+
+    {"id":"MO028","tipo":"CLIMA","nombre":"Helada Maldita","efecto":"ESCARCHA"},
+    {"id":"MO029","tipo":"CLIMA","nombre":"Bruma del Pantano","efecto":"NIEBLA"},
+    {"id":"MO030","tipo":"CLIMA","nombre":"Cielos Despejados","efecto":"DESPEJADO"}
+  ]
+}
