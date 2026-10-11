@@ -16,8 +16,18 @@ public class CartaEfecto extends Carta {
     }
 
     @Override
+    public String getDescripcion() {
+        return "Efecto: " + efecto.getDescripcion();
+    }
+
+    @Override
     public TipoObjetivo getTipoObjetivo() {
         return efecto.getTipoObjetivo();
+    }
+
+    @Override
+    public boolean permiteObjetivo(Jugador jugador, Jugador propietario) {
+        return efecto.permiteObjetivo(jugador, propietario);
     }
 
     @Override

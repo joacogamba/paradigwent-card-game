@@ -6,6 +6,11 @@ import modelo.partida.TipoObjetivo;
 
 public class ResucitarCarta implements Efecto {
     @Override
+    public String getDescripcion() {
+        return "Resucitar carta. Devuelve una carta de tu descarte a tu mano.";
+    }
+
+    @Override
     public TipoObjetivo getTipoObjetivo() {
         return TipoObjetivo.CARTA_DESCARTE;
     }
@@ -21,8 +26,6 @@ public class ResucitarCarta implements Efecto {
 
     @Override
     public void aplicar(ContextoJugada contexto) {
-        contexto.getJugador().tomarCartaDescarte(
-                contexto.getCartaDescarteObjetivo()
-        );
+        contexto.getJugador().tomarCartaDescarte(contexto.getCartaDescarteObjetivo());
     }
 }

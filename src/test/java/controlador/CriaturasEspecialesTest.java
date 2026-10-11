@@ -54,7 +54,7 @@ class CriaturasEspecialesTest {
     }
 
     @Test
-    void duplicarCriaturaReutilizaSeleccionEnAmbosCampos() {
+    void duplicarCriaturaSoloPermiteObjetivosPropios() {
         for (boolean objetivoPropio : new boolean[]{true, false}) {
             Partida partida = partida(new DuplicarFuerzaCriatura(), 10);
             Jugador jugador = partida.getJugadorActual();
@@ -63,7 +63,18 @@ class CriaturasEspecialesTest {
                     6, TipoAtaque.ASEDIO);
             partida.getTablero().jugarCriatura(propietario, objetivo);
             CartaCriatura carta = (CartaCriatura) jugador.verCartasMano().get(0);
-            new SeleccionObjetivo(carta, jugador).seleccionarCriatura(partida, objetivo, propietario);
+            SeleccionObjetivo seleccion = new SeleccionObjetivo(carta, jugador);
+            assertEquals(objetivoPropio, seleccion.permiteObjetivo(propietario));
+            if (!objetivoPropio) {
+                assertThrows(IllegalArgumentException.class,
+                        () -> seleccion.seleccionarCriatura(partida, objetivo, propietario));
+                assertEquals(6, objetivo.getFuerza());
+                assertEquals(10, jugador.cantidadCartasEnMano());
+                assertSame(jugador, partida.getJugadorActual());
+                assertFalse(partida.getTablero().contieneCriatura(jugador, carta));
+                continue;
+            }
+            seleccion.seleccionarCriatura(partida, objetivo, propietario);
             assertEquals(12, objetivo.getFuerza());
             assertEquals(4, carta.getFuerza());
             assertTrue(partida.getTablero().obtenerLinea(jugador, TipoAtaque.CUERPO_A_CUERPO).contieneCriatura(carta));
@@ -73,7 +84,7 @@ class CriaturasEspecialesTest {
     }
 
     @Test
-    void cualquieraDeLasSeisLineasVaciasEsSeleccionableYLaColocacionPrecedeAlEfecto() {
+    void soloLasTresLineasPropiasSonSeleccionablesYLaColocacionPrecedeAlEfecto() {
         for (boolean objetivoPropio : new boolean[]{true, false}) {
             for (TipoAtaque tipo : TipoAtaque.values()) {
                 Partida partida = partida(new DuplicarFuerzaLinea(), 10);
@@ -82,7 +93,17 @@ class CriaturasEspecialesTest {
                 CartaCriatura carta = (CartaCriatura) jugador.verCartasMano().get(0);
                 LineaAtaque linea = partida.getTablero().obtenerLinea(propietario, tipo);
                 assertTrue(linea.verCriaturas().isEmpty());
-                new SeleccionObjetivo(carta, jugador).seleccionarLinea(partida, linea, propietario);
+                SeleccionObjetivo seleccion = new SeleccionObjetivo(carta, jugador);
+                assertEquals(objetivoPropio, seleccion.permiteObjetivo(propietario));
+                if (!objetivoPropio) {
+                    assertThrows(IllegalArgumentException.class,
+                            () -> seleccion.seleccionarLinea(partida, linea, propietario));
+                    assertEquals(10, jugador.cantidadCartasEnMano());
+                    assertSame(jugador, partida.getJugadorActual());
+                    assertFalse(partida.getTablero().contieneCriatura(jugador, carta));
+                    continue;
+                }
+                seleccion.seleccionarLinea(partida, linea, propietario);
                 assertTrue(partida.getTablero().obtenerLinea(jugador, TipoAtaque.CUERPO_A_CUERPO).contieneCriatura(carta));
                 assertEquals(objetivoPropio && tipo == TipoAtaque.CUERPO_A_CUERPO ? 8 : 4, carta.getFuerza());
                 assertEquals(9, jugador.cantidadCartasEnMano());
@@ -99,14 +120,14 @@ class CriaturasEspecialesTest {
         CartaCriatura carta = (CartaCriatura) jugador.verCartasMano().get(0);
         CartaCriatura objetivo = new CartaCriatura("RN001", "Objetivo", Faccion.REINOS_DEL_NORTE,
                 6, TipoAtaque.ASEDIO);
-        partida.getTablero().jugarCriatura(rival, objetivo);
-        LineaAtaque linea = partida.getTablero().obtenerLinea(rival, TipoAtaque.ASEDIO);
+        partida.getTablero().jugarCriatura(jugador, objetivo);
+        LineaAtaque linea = partida.getTablero().obtenerLinea(jugador, TipoAtaque.ASEDIO);
         SeleccionObjetivo seleccion = new SeleccionObjetivo(carta, jugador);
-        assertThrows(IllegalArgumentException.class, () -> seleccion.seleccionarLinea(partida, linea, jugador));
+        assertThrows(IllegalArgumentException.class, () -> seleccion.seleccionarLinea(partida, linea, rival));
         assertSame(jugador, partida.getJugadorActual());
         assertTrue(jugador.verCartasMano().contains(carta));
         assertFalse(partida.getTablero().contieneCriatura(jugador, carta));
-        seleccion.seleccionarLinea(partida, linea, rival);
+        seleccion.seleccionarLinea(partida, linea, jugador);
         assertEquals(12, objetivo.getFuerza());
         assertEquals(4, carta.getFuerza());
     }

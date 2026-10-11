@@ -8,7 +8,6 @@ import modelo.partida.TipoObjetivo;
 import modelo.tablero.LineaAtaque;
 import java.util.List;
 
-/** Datos de una jugada pendiente; la validación y ejecución pertenecen a Partida. */
 public final class SeleccionObjetivo {
     private final Carta carta;
     private final Jugador jugador;
@@ -24,6 +23,10 @@ public final class SeleccionObjetivo {
 
     public TipoObjetivo getTipoObjetivo() {
         return carta.getTipoObjetivo();
+    }
+
+    public boolean permiteObjetivo(Jugador propietario) {
+        return carta.permiteObjetivo(jugador, propietario);
     }
 
     public void seleccionarCriatura(Partida partida, CartaCriatura criatura, Jugador propietario) {

@@ -1,5 +1,6 @@
 package controlador;
 
+import audio.ReproductorMusica;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -13,24 +14,46 @@ import java.io.IOException;
 public class ResultadosControlador {
     @FXML
     private Label labelResultado;
+    private ReproductorMusica musicaGanador;
+    private final Navegacion navegacion = new Navegacion();
+
+    @FXML
+    private void initialize() {
+        musicaGanador = new ReproductorMusica("/audio/ganador.wav");
+        musicaGanador.reproducirUnaVez();
+    }
 
     public void mostrarResultado(Partida partida) {
         if (!partida.terminoPartida()) {
             throw new IllegalStateException("La partida todavía no terminó");
         }
+
         Jugador ganador = partida.obtenerGanador();
+
         labelResultado.setText(ganador == null ? "¡Empate!"
-                : ganador == partida.getJugador1() ? "¡Ganó el Jugador 1!" : "¡Ganó el Jugador 2!");
+                : ganador == partida.getJugador1()
+                ? "¡Ganó el Jugador 1!"
+                : "¡Ganó el Jugador 2!");
     }
 
     @FXML
     private void jugarDeNuevo(ActionEvent evento) throws IOException {
-        Navegacion.iniciarJuego(obtenerStage(evento));
+        detenerMusica();
+        navegacion.iniciarJuego(obtenerStage(evento));
     }
 
     @FXML
     private void volverAlMenu(ActionEvent evento) throws IOException {
-        Navegacion.mostrarMenu(obtenerStage(evento));
+        detenerMusica();
+        navegacion.mostrarMenu(obtenerStage(evento));
+    }
+
+    private void detenerMusica() {
+        if (musicaGanador != null) {
+            musicaGanador.detener();
+            musicaGanador.cerrar();
+            musicaGanador = null;
+        }
     }
 
     private Stage obtenerStage(ActionEvent evento) {

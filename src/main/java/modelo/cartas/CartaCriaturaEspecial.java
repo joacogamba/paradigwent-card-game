@@ -1,5 +1,6 @@
 package modelo.cartas;
 
+import modelo.jugador.Jugador;
 import modelo.efectos.Efecto;
 import modelo.partida.ContextoJugada;
 import modelo.partida.TipoObjetivo;
@@ -14,8 +15,18 @@ public class CartaCriaturaEspecial extends CartaCriatura {
     }
 
     @Override
+    public String getDescripcion() {
+        return super.getDescripcion() + "\nHabilidad especial: " + habilidad.getDescripcion();
+    }
+
+    @Override
     public TipoObjetivo getTipoObjetivo() {
         return habilidad.getTipoObjetivo();
+    }
+
+    @Override
+    public boolean permiteObjetivo(Jugador jugador, Jugador propietario) {
+        return habilidad.permiteObjetivo(jugador, propietario);
     }
 
     @Override

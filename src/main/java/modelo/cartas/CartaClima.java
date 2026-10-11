@@ -12,6 +12,11 @@ public class CartaClima extends Carta {
         this.efecto = efecto;
     }
 
+    @Override
+    public String getDescripcion() {
+        return "Clima: " + efecto.getDescripcion();
+    }
+
     public int modificarFuerza(TipoAtaque tipoLinea, int fuerzaOriginal) {
         return efecto.modificarFuerza(tipoLinea, fuerzaOriginal);
     }

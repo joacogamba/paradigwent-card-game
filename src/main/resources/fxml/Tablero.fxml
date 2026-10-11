@@ -8,8 +8,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="contenedorTablero" minWidth="0.0" minHeight="0.0" prefWidth="781.0" prefHeight="700.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.TableroControlador">
+<StackPane fx:id="contenedorTablero" minHeight="0.0" minWidth="0.0" prefHeight="905.0" prefWidth="781.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.TableroControlador">
    <children>
       <Group>
          <children>
@@ -22,29 +23,36 @@
       </ImageView>
       <Pane fx:id="capaTablero" prefHeight="862.0" prefWidth="781.0">
          <children>
-            <Label fx:id="labelClima" layoutX="610.0" layoutY="105.0" prefWidth="155.0" wrapText="true" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" text="Sin clima activo" />
-            <ImageView fx:id="imagenClima" layoutX="630.0" layoutY="190.0" fitWidth="110.0" fitHeight="180.0" preserveRatio="true" smooth="true" visible="false" />
-            <Label fx:id="labelSeleccion" layoutX="610.0" layoutY="395.0" prefWidth="155.0" prefHeight="160.0" wrapText="true" visible="false" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" />
-            <Button fx:id="botonCancelarSeleccion" layoutX="610.0" layoutY="565.0" prefWidth="155.0" visible="false" onAction="#cancelarSeleccion" text="CANCELAR" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" />
-            <HBox fx:id="asedioJ2" layoutX="93.0" layoutY="87.0" prefHeight="91.0" prefWidth="496.0" />
-            <HBox fx:id="distanciaJ2" layoutX="93.0" layoutY="193.0" prefHeight="99.0" prefWidth="496.0" />
-            <HBox fx:id="cuerpoJ2" layoutX="93.0" layoutY="301.0" prefHeight="99.0" prefWidth="496.0" />
-            <HBox fx:id="cuerpoJ1" layoutX="93.0" layoutY="415.0" prefHeight="91.0" prefWidth="496.0" />
-            <HBox fx:id="distanciaJ1" layoutX="93.0" layoutY="516.0" prefHeight="99.0" prefWidth="502.0" />
-            <HBox fx:id="asedioJ1" layoutX="93.0" layoutY="625.0" prefHeight="99.0" prefWidth="496.0" />
-            <HBox fx:id="manoJugador" layoutX="14.0" layoutY="758.0" minWidth="663.0" minHeight="133.0" prefWidth="663.0" prefHeight="133.0" maxWidth="663.0" maxHeight="133.0" spacing="5.0" />
-            <Button fx:id="botonPasar" layoutX="683.0" layoutY="855.0" mnemonicParsing="false" onAction="#pasarTurno" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" text="PASAR" />
-            <Label fx:id="labelRonda" layoutX="32.0" layoutY="13.0" prefHeight="38.0" prefWidth="70.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Ronda 1" />
-            <Label fx:id="labelTurno" layoutX="20.0" layoutY="48.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Turno: Jugador 1" />
-            <Label fx:id="labelVidasJ1" layoutX="371.0" layoutY="22.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Jugador 1: &lt;3" />
-            <Label fx:id="labelVidasJ2" layoutX="371.0" layoutY="48.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Jugador 2: &lt;3 &lt;3" />
-            <Label fx:id="labelFuerzaJ1" layoutX="527.0" layoutY="22.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Fuerza J1: 0" />
-            <Label fx:id="labelFuerzaJ2" layoutX="527.0" layoutY="48.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Fuerza J2: 0" />
+            <Label fx:id="labelClima" layoutX="462.0" layoutY="12.0" prefHeight="51.0" prefWidth="301.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" text="Sin clima activo" wrapText="true" />
+            <StackPane fx:id="imagenClima" layoutX="678.0" layoutY="729.0" prefHeight="121.0" prefWidth="97.0" visible="false" />
+            <Label fx:id="labelSeleccion" layoutX="610.0" layoutY="395.0" prefHeight="160.0" prefWidth="155.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" visible="false" wrapText="true" />
+            <Button fx:id="botonCancelarSeleccion" layoutX="610.0" layoutY="565.0" onAction="#cancelarSeleccion" prefWidth="155.0" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" text="CANCELAR" visible="false" />
+            <HBox fx:id="asedioSuperior" layoutX="93.0" layoutY="87.0" prefHeight="91.0" prefWidth="496.0" />
+            <HBox fx:id="distanciaSuperior" layoutX="93.0" layoutY="193.0" prefHeight="99.0" prefWidth="496.0" />
+            <HBox fx:id="cuerpoSuperior" layoutX="93.0" layoutY="301.0" prefHeight="99.0" prefWidth="496.0" />
+            <HBox fx:id="cuerpoInferior" layoutX="93.0" layoutY="415.0" prefHeight="91.0" prefWidth="496.0" />
+            <HBox fx:id="distanciaInferior" layoutX="93.0" layoutY="516.0" prefHeight="99.0" prefWidth="502.0" />
+            <HBox fx:id="asedioInferior" layoutX="93.0" layoutY="625.0" prefHeight="99.0" prefWidth="496.0" />
+            <HBox fx:id="manoJugador" layoutX="13.0" layoutY="771.0" maxHeight="133.0" maxWidth="663.0" minHeight="110.0" minWidth="663.0" prefHeight="110.0" prefWidth="663.0" spacing="5.0" />
+            <Button fx:id="botonPasar" layoutX="688.0" layoutY="855.0" mnemonicParsing="false" onAction="#pasarTurno" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" text="PASAR" />
+            <Label fx:id="labelRonda" layoutX="14.0" layoutY="12.0" prefHeight="21.0" prefWidth="70.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Ronda 1" />
+            <Label fx:id="labelTurno" layoutX="14.0" layoutY="38.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Turno: Jugador 1" />
+            <Label fx:id="labelVidasJ1" layoutX="191.0" layoutY="12.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Jugador 1: &lt;3" />
+            <Label fx:id="labelVidasJ2" layoutX="191.0" layoutY="38.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Jugador 2: &lt;3 &lt;3" />
+            <Label fx:id="labelFuerzaJ1" layoutX="341.0" layoutY="12.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Fuerza J1: 0" />
+            <Label fx:id="labelFuerzaJ2" layoutX="341.0" layoutY="38.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 3, 0.7, 1, 1);" text="Fuerza J2: 0" />
          </children></Pane>
    </children>
 </StackPane>
 
          </children>
       </Group>
+      <VBox fx:id="pantallaTurno" alignment="CENTER" managed="false" minHeight="0.0" minWidth="0.0" pickOnBounds="true" spacing="24.0" style="-fx-background-color: black; -fx-padding: 24;" visible="false">
+         <children>
+            <Label fx:id="labelProximoTurno" style="-fx-text-fill: #f3dca9; -fx-font-size: 32px; -fx-font-weight: bold;" text="Turno del jugador 1" textAlignment="CENTER" wrapText="true" />
+            <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="Pulsá Comenzar cuando estés listo." textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="botonComenzar" onAction="#comenzarTurno" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-padding: 12 32; -fx-font-size: 20px; -fx-font-weight: bold; -fx-cursor: hand;" text="COMENZAR" />
+         </children>
+      </VBox>
    </children>
 </StackPane>

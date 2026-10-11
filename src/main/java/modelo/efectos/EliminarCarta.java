@@ -9,8 +9,18 @@ import java.util.List;
 
 public class EliminarCarta implements Efecto {
     @Override
+    public String getDescripcion() {
+        return "Eliminar carta. Retira una criatura rival del tablero y la envia al descarte.";
+    }
+
+    @Override
     public TipoObjetivo getTipoObjetivo() {
         return TipoObjetivo.CRIATURA;
+    }
+
+    @Override
+    public boolean permiteObjetivo(Jugador jugador, Jugador propietario) {
+        return jugador != null && propietario != null && jugador != propietario;
     }
 
     @Override
@@ -22,7 +32,7 @@ public class EliminarCarta implements Efecto {
             throw new IllegalStateException("La jugada no tiene un jugador objetivo");
         }
 
-        if (contexto.getJugador() == jugadorObjetivo) {
+        if (!permiteObjetivo(contexto.getJugador(), jugadorObjetivo)) {
             throw new IllegalArgumentException("No se puede eliminar una criatura propia");
         }
     }

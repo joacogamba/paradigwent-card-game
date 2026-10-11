@@ -122,6 +122,23 @@ class ValidacionJugadaTest {
     }
 
     @Test
+    void rechazaPotenciarObjetivosRivalesSinModificarLaPartida() {
+        for (Efecto efecto : List.of(new DuplicarFuerzaCriatura(), new DuplicarFuerzaLinea())) {
+            Partida partida = partida(efecto);
+            Jugador jugador = partida.getJugadorActual();
+            Jugador rival = rival(partida);
+            Carta carta = jugador.verCartasMano().get(0);
+            LineaAtaque linea = partida.getTablero().obtenerLinea(rival, TipoAtaque.CUERPO_A_CUERPO);
+            if (efecto.getTipoObjetivo() == TipoObjetivo.LINEA) {
+                rechazaSinCambios(partida, () -> partida.jugarCarta(jugador, carta, rival, linea));
+            } else {
+                rechazaSinCambios(partida,
+                        () -> partida.jugarCarta(jugador, carta, linea.verCriaturas().get(0), rival));
+            }
+        }
+    }
+
+    @Test
     void rechazaResurreccionDeCartaAusenteOAjena() {
         Partida partida = partida(new ResucitarCarta());
         Jugador jugador = partida.getJugadorActual();

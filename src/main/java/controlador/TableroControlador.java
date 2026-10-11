@@ -1,15 +1,15 @@
 package controlador;
 
+import audio.ReproductorMusica;
 import javafx.fxml.FXML;
 import javafx.beans.binding.Bindings;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import java.io.IOException;
@@ -29,9 +29,15 @@ public class TableroControlador {
     @FXML
     private StackPane contenidoTablero;
     @FXML
+    private VBox pantallaTurno;
+    @FXML
+    private Label labelProximoTurno;
+    @FXML
+    private Button botonComenzar;
+    @FXML
     private Label labelClima;
     @FXML
-    private ImageView imagenClima;
+    private StackPane imagenClima;
     @FXML
     private Label labelSeleccion;
     @FXML
@@ -55,34 +61,97 @@ public class TableroControlador {
     @FXML
     private Button botonPasar;
     @FXML
-    private HBox asedioJ2;
+    private HBox asedioSuperior;
     @FXML
-    private HBox distanciaJ2;
+    private HBox distanciaSuperior;
     @FXML
-    private HBox cuerpoJ2;
+    private HBox cuerpoSuperior;
     @FXML
-    private HBox cuerpoJ1;
+    private HBox cuerpoInferior;
     @FXML
-    private HBox distanciaJ1;
+    private HBox distanciaInferior;
     @FXML
-    private HBox asedioJ1;
+    private HBox asedioInferior;
     private Partida partida;
     private SeleccionObjetivo seleccionPendiente;
+    private Jugador jugadorVisible;
+    private int rondaVisible;
+    private ReproductorMusica musicaPartida;
+    private ReproductorMusica sonidoClima;
+    private CartaClima climaConSonido;
+    private ReproductorMusica sonidoCarta;
+    private final Navegacion navegacion = new Navegacion();
 
     @FXML
     private void initialize() {
         Scale escala = new Scale();
-        escala.xProperty().bind(Bindings.min(1.0, Bindings.min(
-                contenedorTablero.widthProperty().divide(781.0),
-                contenedorTablero.heightProperty().divide(905.0))));
+        escala.xProperty().bind(Bindings.min(1.0, Bindings.min(contenedorTablero.widthProperty().divide(781.0), contenedorTablero.heightProperty().divide(905.0))));
+
         escala.yProperty().bind(escala.xProperty());
         contenidoTablero.getTransforms().add(escala);
+
+        musicaPartida = new ReproductorMusica("/audio/partida.wav");
+        musicaPartida.reproducir();
+
+        sonidoCarta = new ReproductorMusica("/audio/jugar_carta.wav");
+    }
+
+    public void detenerMusica() {
+        detenerSonidoClima();
+
+        if (musicaPartida != null) {
+            musicaPartida.detener();
+            musicaPartida.cerrar();
+            musicaPartida = null;
+        }
+
+        if (sonidoCarta != null) {
+            sonidoCarta.cerrar();
+            sonidoCarta = null;
+        }
     }
 
     public void setPartida(Partida partida) {
         seleccionPendiente = null;
+        jugadorVisible = null;
+        rondaVisible = 0;
         this.partida = partida;
         actualizarVista();
+    }
+
+    private void mostrarPantallaTurno() {
+        contenidoTablero.setVisible(false);
+        contenidoTablero.setDisable(true);
+
+        for (HBox cartas : new HBox[] {manoJugador, asedioInferior, distanciaInferior, cuerpoInferior,
+                asedioSuperior, distanciaSuperior, cuerpoSuperior}) {
+            cartas.getChildren().clear();
+        }
+
+        imagenClima.getChildren().clear();
+        int numeroJugador = partida.getJugadorActual() == partida.getJugador1() ? 1 : 2;
+        labelProximoTurno.setText("Turno del jugador " + numeroJugador);
+        pantallaTurno.setManaged(true);
+        pantallaTurno.setVisible(true);
+        botonComenzar.requestFocus();
+    }
+
+    @FXML
+    private void comenzarTurno() {
+        if (!pantallaTurno.isVisible() || partida.terminoPartida()) {
+            return;
+        }
+
+        jugadorVisible = partida.getJugadorActual();
+        rondaVisible = partida.getNumeroRonda();
+
+        actualizarVista();
+
+        pantallaTurno.setVisible(false);
+        pantallaTurno.setManaged(false);
+        contenidoTablero.setDisable(false);
+        contenidoTablero.setVisible(true);
+        contenedorTablero.requestFocus();
     }
 
     @FXML
@@ -122,6 +191,7 @@ public class TableroControlador {
 
         try {
             partida.jugarCarta(jugadorActual, carta);
+            sonidoCarta.reproducirDesdeInicio();
             actualizarVista();
 
         } catch (IllegalArgumentException | IllegalStateException e) {
@@ -137,13 +207,15 @@ public class TableroControlador {
 
     private void seleccionarCriatura(CartaCriatura criatura, Jugador propietario) {
         if (seleccionPendiente == null || partida.terminoPartida()
-                || seleccionPendiente.getTipoObjetivo() != TipoObjetivo.CRIATURA) {
+                || seleccionPendiente.getTipoObjetivo() != TipoObjetivo.CRIATURA
+                || !seleccionPendiente.permiteObjetivo(propietario)) {
             return;
         }
 
         try {
             seleccionPendiente.seleccionarCriatura(partida, criatura, propietario);
             seleccionPendiente = null;
+            sonidoCarta.reproducirDesdeInicio();
             actualizarVista();
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarMensaje("No se pudo jugar la carta", e.getMessage());
@@ -152,6 +224,7 @@ public class TableroControlador {
 
     private void mostrarSelectorDescarte() {
         SelectorDescarte selector = new SelectorDescarte();
+
         while (seleccionPendiente != null) {
             var objetivo = selector.mostrar(contenedorTablero.getScene().getWindow(),
                     seleccionPendiente.verCartasDescarte());
@@ -162,6 +235,7 @@ public class TableroControlador {
             try {
                 seleccionPendiente.seleccionarCartaDescarte(partida, objetivo.get());
                 seleccionPendiente = null;
+                sonidoCarta.reproducirDesdeInicio();
                 actualizarVista();
             } catch (IllegalArgumentException | IllegalStateException e) {
                 mostrarMensaje("No se pudo jugar la carta", e.getMessage());
@@ -171,12 +245,14 @@ public class TableroControlador {
 
     private void seleccionarLinea(LineaAtaque linea, Jugador propietario) {
         if (seleccionPendiente == null || partida.terminoPartida()
-                || seleccionPendiente.getTipoObjetivo() != TipoObjetivo.LINEA) {
+                || seleccionPendiente.getTipoObjetivo() != TipoObjetivo.LINEA
+                || !seleccionPendiente.permiteObjetivo(propietario)) {
             return;
         }
         try {
             seleccionPendiente.seleccionarLinea(partida, linea, propietario);
             seleccionPendiente = null;
+            sonidoCarta.reproducirDesdeInicio();
             actualizarVista();
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarMensaje("No se pudo jugar la carta", e.getMessage());
@@ -189,17 +265,20 @@ public class TableroControlador {
         botonCancelarSeleccion.setVisible(pendiente);
         manoJugador.setDisable(pendiente);
         botonPasar.setDisable(pendiente || partida.terminoPartida());
+
         String indicacion = "";
         if (pendiente) {
             switch (seleccionPendiente.getTipoObjetivo()) {
                 case LINEA:
-                    indicacion = ": seleccioná una de las seis líneas, incluso vacía.";
+                    indicacion = ": selecciona una de tus tres lineas, incluso vacia.";
                     break;
                 case CARTA_DESCARTE:
-                    indicacion = ": seleccioná una carta de tu descarte.";
+                    indicacion = ": selecciona una carta de tu descarte.";
                     break;
                 default:
-                    indicacion = ": seleccioná una criatura del tablero.";
+                    indicacion = seleccionPendiente.permiteObjetivo(partida.getJugadorActual())
+                            ? ": selecciona una criatura propia."
+                            : ": selecciona una criatura rival.";
             }
         }
         labelSeleccion.setText(pendiente ? seleccionPendiente.getCarta().getNombre() + indicacion : "");
@@ -209,21 +288,7 @@ public class TableroControlador {
         manoJugador.getChildren().clear();
 
         for (Carta carta : jugador.verCartasMano()) {
-            String ruta = CatalogoImagenes.obtenerRuta(carta);
-            var recurso = getClass().getResource(ruta);
-
-            if (recurso == null) {
-                System.err.println("No se encontró la imagen: " + ruta);
-                continue;
-            }
-
-            Image imagen = new Image(recurso.toExternalForm());
-            ImageView vistaCarta = new ImageView(imagen);
-
-            vistaCarta.setFitWidth(60);
-            vistaCarta.setFitHeight(105);
-            vistaCarta.setPreserveRatio(true);
-            vistaCarta.setSmooth(true);
+            VistaCarta vistaCarta = new VistaCarta(carta);
             vistaCarta.setCursor(javafx.scene.Cursor.HAND);
 
             vistaCarta.setOnMouseClicked(event -> jugarCartaSeleccionada(carta));
@@ -233,40 +298,34 @@ public class TableroControlador {
     }
     private void mostrarLinea(Jugador jugador, TipoAtaque tipo, HBox contenedor) {
         contenedor.getChildren().clear();
+        contenedor.setSpacing(4);
 
         LineaAtaque linea = partida.getTablero().obtenerLinea(jugador, tipo);
         boolean seleccionarLinea = seleccionPendiente != null
-                && seleccionPendiente.getTipoObjetivo() == TipoObjetivo.LINEA;
+                && seleccionPendiente.getTipoObjetivo() == TipoObjetivo.LINEA
+                && seleccionPendiente.permiteObjetivo(jugador);
+
+        boolean seleccionarCriatura = seleccionPendiente != null
+                && seleccionPendiente.getTipoObjetivo() == TipoObjetivo.CRIATURA
+                && seleccionPendiente.permiteObjetivo(jugador);
+
         contenedor.setPickOnBounds(true);
         contenedor.setCursor(seleccionarLinea ? javafx.scene.Cursor.HAND : javafx.scene.Cursor.DEFAULT);
         contenedor.setStyle(seleccionarLinea
                 ? "-fx-border-color: #f3dca9; -fx-border-width: 2; -fx-background-color: rgba(243, 220, 169, 0.18);"
                 : "");
-        contenedor.setOnMouseClicked(event -> seleccionarLinea(linea, jugador));
+        contenedor.setOnMouseClicked(seleccionarLinea ? event -> seleccionarLinea(linea, jugador) : null);
 
         for (CartaCriatura criatura : linea.verCriaturas()) {
-            String ruta = CatalogoImagenes.obtenerRuta(criatura);
-            var recurso = getClass().getResource(ruta);
+            VistaCarta vistaCarta = new VistaCarta(criatura, partida.getTablero().getCartaClimaActual());
 
-            if (recurso == null) {
-                System.err.println("No se encontró la imagen: " + ruta);
-                continue;
-            }
-
-            Image imagen = new Image(recurso.toExternalForm());
-            ImageView vistaCarta = new ImageView(imagen);
-
-            vistaCarta.setFitWidth(45);
-            vistaCarta.setFitHeight(65);
-            vistaCarta.setPreserveRatio(true);
-            vistaCarta.setSmooth(true);
-
-            if (seleccionPendiente != null && seleccionPendiente.getTipoObjetivo() == TipoObjetivo.CRIATURA) {
+            if (seleccionarCriatura) {
                 vistaCarta.setCursor(javafx.scene.Cursor.HAND);
-                vistaCarta.setStyle("-fx-effect: dropshadow(gaussian, #f3dca9, 6, 0.7, 0, 0);");
+                vistaCarta.setStyle(vistaCarta.getStyle()
+                        + "-fx-effect: dropshadow(gaussian, #f3dca9, 6, 0.7, 0, 0);");
             }
             vistaCarta.setOnMouseClicked(event -> {
-                if (seleccionPendiente != null && seleccionPendiente.getTipoObjetivo() == TipoObjetivo.CRIATURA) {
+                if (seleccionarCriatura) {
                     seleccionarCriatura(criatura, jugador);
                     event.consume();
                 }
@@ -278,7 +337,10 @@ public class TableroControlador {
 
     private void mostrarClima() {
         CartaClima clima = partida.getTablero().getCartaClimaActual();
-        imagenClima.setImage(null);
+
+        actualizarSonidoClima(clima);
+
+        imagenClima.getChildren().clear();
         imagenClima.setVisible(false);
 
         if (clima == null) {
@@ -287,11 +349,51 @@ public class TableroControlador {
         }
 
         labelClima.setText("Clima activo: " + clima.getNombre());
-        var recurso = getClass().getResource(CatalogoImagenes.obtenerRuta(clima));
-        if (recurso != null) {
-            imagenClima.setImage(new Image(recurso.toExternalForm()));
-            imagenClima.setVisible(true);
+        imagenClima.getChildren().add(new VistaCarta(clima));
+        imagenClima.setVisible(true);
+    }
+
+    private void actualizarSonidoClima(CartaClima clima) {
+        if (clima == climaConSonido) {
+            return;
         }
+
+        detenerSonidoClima();
+        climaConSonido = clima;
+
+        if (clima == null) {
+            return;
+        }
+
+        String ruta = obtenerRutaSonidoClima(clima);
+
+        if (ruta != null) {
+            sonidoClima = new ReproductorMusica(ruta);
+            sonidoClima.reproducir();
+        }
+    }
+
+    private String obtenerRutaSonidoClima(CartaClima clima) {
+        String nombre = clima.getNombre();
+
+        if (nombre.equals("Escarcha") || nombre.equals("Escarcha del Norte") || nombre.equals("Helada Maldita")) {
+            return "/audio/escarcha.wav";
+        }
+
+        if (nombre.equals("Lluvia de la Campaña")) {
+            return "/audio/lluvia.wav";
+        }
+        return null;
+    }
+
+    private void detenerSonidoClima() {
+        if (sonidoClima != null) {
+            sonidoClima.detener();
+            sonidoClima.cerrar();
+            sonidoClima = null;
+        }
+
+        climaConSonido = null;
     }
 
     private void actualizarVista() {
@@ -300,42 +402,40 @@ public class TableroControlador {
             manoJugador.setDisable(true);
             botonPasar.setDisable(true);
             try {
-                Navegacion.mostrarResultados((Stage) contenedorTablero.getScene().getWindow(), partida);
+                detenerMusica();
+                navegacion.mostrarResultados((Stage) contenedorTablero.getScene().getWindow(), partida);
             } catch (IOException e) {
                 mostrarMensaje("No se pudieron mostrar los resultados", e.getMessage());
             }
             return;
         }
+
+        if (partida.getJugadorActual() != jugadorVisible || partida.getNumeroRonda() != rondaVisible) {
+            mostrarPantallaTurno();
+            return;
+        }
+
         mostrarSeleccion();
         mostrarClima();
+
         labelRonda.setText("Ronda: " + partida.getNumeroRonda());
-
         labelVidasJ1.setText("Jugador 1: " + partida.getJugador1().verVidas() + " vidas");
-
         labelVidasJ2.setText("Jugador 2: " + partida.getJugador2().verVidas() + " vidas");
-
         int fuerzaJ1 = partida.getTablero().calcularFuerzaTotal(partida.getJugador1());
-
         int fuerzaJ2 = partida.getTablero().calcularFuerzaTotal(partida.getJugador2());
-
         labelFuerzaJ1.setText("Fuerza: " + fuerzaJ1);
         labelFuerzaJ2.setText("Fuerza: " + fuerzaJ2);
-        // Líneas del jugador 1.
-        mostrarLinea(partida.getJugador1(), TipoAtaque.CUERPO_A_CUERPO, cuerpoJ1);
-
-        mostrarLinea(partida.getJugador1(), TipoAtaque.DISTANCIA, distanciaJ1);
-
-        mostrarLinea(partida.getJugador1(), TipoAtaque.ASEDIO, asedioJ1);
-
-        // Líneas del jugador 2.
-        mostrarLinea(partida.getJugador2(), TipoAtaque.CUERPO_A_CUERPO, cuerpoJ2);
-
-        mostrarLinea(partida.getJugador2(), TipoAtaque.DISTANCIA, distanciaJ2);
-
-        mostrarLinea(partida.getJugador2(), TipoAtaque.ASEDIO, asedioJ2);
-        mostrarMano(partida.getJugadorActual());
-
         Jugador actual = partida.getJugadorActual();
+        Jugador rival = actual == partida.getJugador1() ? partida.getJugador2() : partida.getJugador1();
+
+        mostrarLinea(actual, TipoAtaque.CUERPO_A_CUERPO, cuerpoInferior);
+        mostrarLinea(actual, TipoAtaque.DISTANCIA, distanciaInferior);
+        mostrarLinea(actual, TipoAtaque.ASEDIO, asedioInferior);
+
+        mostrarLinea(rival, TipoAtaque.CUERPO_A_CUERPO, cuerpoSuperior);
+        mostrarLinea(rival, TipoAtaque.DISTANCIA, distanciaSuperior);
+        mostrarLinea(rival, TipoAtaque.ASEDIO, asedioSuperior);
+        mostrarMano(actual);
 
         if (actual == partida.getJugador1()) {
             labelTurno.setText("Turno: Jugador 1");

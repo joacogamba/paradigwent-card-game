@@ -24,6 +24,23 @@ public class CartaCriatura extends Carta {
     }
 
     @Override
+
+    public String getDescripcion() {
+        return "Facción: " + getFaccion() + "\nDaño: " + getFuerza();
+    }
+
+    @Override
+    public String getDescripcion(CartaClima clima) {
+        String descripcion = getDescripcion();
+
+        if (clima != null) {
+            int fuerzaConClima = clima.modificarFuerza(getTipoAtaque(), getFuerza());
+            descripcion += "\nDaño con clima: " + fuerzaConClima;
+        }
+        return descripcion;
+    }
+
+    @Override
     public void jugar(ContextoJugada contexto) {
         Tablero tablero = contexto.getTablero();
         Jugador jugador = contexto.getJugador();

@@ -24,34 +24,23 @@ public class CargadorMazos {
 
     public JsonObject leerDefinicion(String nombreArchivo) {
         String ruta = "/mazos/" + nombreArchivo;
-
         InputStream archivo = getClass().getResourceAsStream(ruta);
 
         if (archivo == null) {
-            throw new IllegalArgumentException(
-                    "No se encontró el archivo: " + ruta
-            );
+            throw new IllegalArgumentException("No se encontro el archivo: " + ruta);
         }
 
-        try (Reader lector = new InputStreamReader(
-                archivo, StandardCharsets.UTF_8)) {
-
+        try (Reader lector = new InputStreamReader(archivo, StandardCharsets.UTF_8)) {
             return gson.fromJson(lector, JsonObject.class);
 
         } catch (IOException e) {
-            throw new UncheckedIOException(
-                    "Error al leer el archivo: " + ruta, e
-            );
+            throw new UncheckedIOException("Error al leer el archivo: " + ruta, e);
         }
     }
 
     public Mazo cargarMazo(String nombreArchivo) {
         JsonObject definicion = leerDefinicion(nombreArchivo);
-
-        Faccion faccion = Faccion.valueOf(
-                definicion.get("faccion").getAsString()
-        );
-
+        Faccion faccion = Faccion.valueOf(definicion.get("faccion").getAsString());
         JsonArray cartasJson = definicion.getAsJsonArray("cartas");
 
         Mazo mazo = new Mazo();
@@ -59,12 +48,9 @@ public class CargadorMazos {
 
         for (JsonElement elemento : cartasJson) {
             JsonObject datos = elemento.getAsJsonObject();
-
             Carta carta = fabrica.crearCarta(datos, faccion);
-
             mazo.agregarCarta(carta);
         }
-
         return mazo;
     }
 }

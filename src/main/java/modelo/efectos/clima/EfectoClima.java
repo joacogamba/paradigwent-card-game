@@ -5,6 +5,8 @@ import modelo.cartas.TipoAtaque;
 import modelo.partida.ContextoJugada;
 
 public interface EfectoClima {
+    String getDescripcion();
+
     default void aplicar(ContextoJugada contexto, CartaClima carta) {
         contexto.getTablero().jugarClima(carta, contexto.getJugador());
     }
