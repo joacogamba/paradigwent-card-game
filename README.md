@@ -68,3 +68,7 @@ Las ilustraciones y los sonidos utilizados fueron [generados / obtenidos de fuen
 Las ilustraciones de las cartas, el tablero y los demás recursos gráficos del juego fueron generados mediante ChatGPT.
 
 Los efectos de sonido y la música fueron obtenidos de Freesound.org.
+
+Por ultimo, doy el link al drive que contiene los videos individuales de cada integrante:
+
+https://drive.google.com/drive/folders/1hMP6Ptj78EaNlOtVjE09WeLtTXt18o0q?usp=sharing
