@@ -11,6 +11,7 @@ public interface Efecto {
     default boolean permiteObjetivo(Jugador jugador, Jugador propietario) {
         return false;
     }
+
     default void validar(ContextoJugada contexto) {}
 
     void aplicar(ContextoJugada contexto);

@@ -17,7 +17,7 @@ public class CatalogoImagenes {
                 carpeta = "nilfgaard";
                 break;
             default:
-                throw new IllegalArgumentException("Facción desconocida");
+                throw new IllegalArgumentException("Faccion desconocida");
         }
 
         String numero = String.format("%02d", Integer.parseInt(carta.getId().substring(2)));

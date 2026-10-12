@@ -17,6 +17,7 @@ public class Partida {
     private Tablero tablero;
     private Ronda rondaActual;
     private int numeroRonda;
+    private Jugador jugadorRendido;
 
     public void iniciarPartida(Mazo mazo1, Mazo mazo2) {
         this.jugador1 = new Jugador(mazo1, new Mano(), new Descarte());
@@ -28,17 +29,18 @@ public class Partida {
         this.tablero = new Tablero(jugador1, jugador2);
         this.rondaActual = new Ronda(jugador1, jugador2);
         this.numeroRonda = 1;
+        this.jugadorRendido = null;
     }
 
     public void iniciarNuevaRonda() {
         if (terminoPartida()) {
             throw new IllegalStateException("La partida ya termino");
         }
+
         if (!rondaActual.terminoRonda()) {
             throw new IllegalStateException("La ronda todavía no terminó");
         }
 
-        // El segundo pase resuelve y limpia la ronda antes de llegar a esta transición.
         rondaActual = new Ronda(jugador1, jugador2);
         numeroRonda++;
     }
@@ -48,14 +50,14 @@ public class Partida {
         if (carta == null) {
             throw new IllegalArgumentException("La carta no puede ser nula");
         }
+
         if (!jugador.verCartasMano().contains(carta)) {
             throw new IllegalArgumentException("La carta no esta en la mano");
         }
-        carta.validarJugada(contexto);
 
+        carta.validarJugada(contexto);
         jugador.seleccionarCarta(carta);
         carta.jugar(contexto);
-
         rondaActual.cambiarTurno();
     }
 
@@ -112,11 +114,11 @@ public class Partida {
 
     public void pasar(Jugador jugador) {
         validarJugada(jugador);
-
         rondaActual.pasar(jugador);
 
         if (rondaActual.terminoRonda()) {
             finalizarRonda();
+
         } else {
             rondaActual.cambiarTurno();
         }
@@ -126,6 +128,7 @@ public class Partida {
         if (terminoPartida()) {
             throw new IllegalStateException("La partida ya termino");
         }
+
         if (!rondaActual.terminoRonda()) {
             throw new IllegalStateException("La ronda todavía no terminó");
         }
@@ -161,11 +164,24 @@ public class Partida {
         }
     }
 
+    public void rendirse(Jugador jugador) {
+        validarJugada(jugador);
+        jugadorRendido = jugador;
+    }
+
     public boolean terminoPartida() {
-        return !jugador1.sigueEnJuego() || !jugador2.sigueEnJuego();
+        return jugadorRendido != null || !jugador1.sigueEnJuego() || !jugador2.sigueEnJuego();
     }
 
     public Jugador obtenerGanador() {
+        if (jugadorRendido != null) {
+            if (jugadorRendido == jugador1) {
+                return jugador2;
+            } else {
+                return jugador1;
+            }
+        }
+
         if (jugador1.sigueEnJuego() && !jugador2.sigueEnJuego()) {
             return jugador1;
 

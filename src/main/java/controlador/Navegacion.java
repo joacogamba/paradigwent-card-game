@@ -15,7 +15,6 @@ import java.util.List;
 public final class Navegacion {
     Partida crearPartida() {
         List<String> facciones = new ArrayList<>(List.of("reinos_del_norte.json", "monstruos.json", "nilfgaard.json"));
-
         Collections.shuffle(facciones);
 
         CargadorMazos cargador = new CargadorMazos();

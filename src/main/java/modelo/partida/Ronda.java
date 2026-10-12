@@ -27,6 +27,7 @@ public class Ronda {
 
         if (random.nextBoolean()) {
             jugadorActual = jugador1;
+
         } else {
             jugadorActual = jugador2;
         }
@@ -41,6 +42,7 @@ public class Ronda {
             if (!pasoJugador2) {
                 jugadorActual = jugador2;
             }
+
         } else {
             if (!pasoJugador1) {
                 jugadorActual = jugador1;
@@ -51,8 +53,10 @@ public class Ronda {
     public void pasar(Jugador player) {
         if (player == jugador1) {
             pasoJugador1 = true;
+
         } else if (player == jugador2) {
             pasoJugador2 = true;
+
         } else {
             throw new IllegalArgumentException("El jugador no pertenece a esta ronda");
         }
@@ -65,8 +69,10 @@ public class Ronda {
     public boolean paso(Jugador player) {
         if (player == jugador1) {
             return pasoJugador1;
+
         } else if (player == jugador2) {
             return pasoJugador2;
+
         }
         throw new IllegalArgumentException("El jugador no pertenece a esta ronda");
     }

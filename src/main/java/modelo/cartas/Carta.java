@@ -13,6 +13,7 @@ public abstract class Carta {
         validarDatoObligatorio(id, "El identificador");
         validarDatoObligatorio(nombre, "El nombre");
         validarDatoObligatorio(faccion, "La facción");
+
         if (id.isBlank() || nombre.isBlank()) {
             throw new IllegalArgumentException("El identificador y el nombre no pueden estar vacíos");
         }

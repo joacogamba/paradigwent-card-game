@@ -24,9 +24,26 @@ public class CartaCriatura extends Carta {
     }
 
     @Override
-
     public String getDescripcion() {
-        return "Facción: " + getFaccion() + "\nDaño: " + getFuerza();
+        String tipo;
+
+        switch (getTipoAtaque()) {
+            case CUERPO_A_CUERPO:
+                tipo = "Cuerpo a cuerpo";
+                break;
+
+            case DISTANCIA:
+                tipo = "A distancia";
+                break;
+
+            case ASEDIO:
+                tipo = "Asedio";
+                break;
+
+            default:
+                throw new IllegalStateException("Tipo de ataque desconocido");
+        }
+        return "Facción: " + getFaccion() + "\nTipo de ataque: " + tipo + "\nDaño: " + getFuerza();
     }
 
     @Override

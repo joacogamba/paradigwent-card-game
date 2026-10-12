@@ -30,10 +30,15 @@ public class ResultadosControlador {
 
         Jugador ganador = partida.obtenerGanador();
 
-        labelResultado.setText(ganador == null ? "¡Empate!"
-                : ganador == partida.getJugador1()
-                ? "¡Ganó el Jugador 1!"
-                : "¡Ganó el Jugador 2!");
+        if (ganador == null) {
+            labelResultado.setText("¡Empate!");
+
+        } else if (ganador == partida.getJugador1()) {
+            labelResultado.setText("¡Ganó el Jugador 1!");
+
+        } else {
+            labelResultado.setText("¡Ganó el Jugador 2!");
+        }
     }
 
     @FXML

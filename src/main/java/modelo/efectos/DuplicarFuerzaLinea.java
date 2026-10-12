@@ -7,7 +7,7 @@ import modelo.partida.TipoObjetivo;
 public class DuplicarFuerzaLinea implements Efecto {
     @Override
     public String getDescripcion() {
-        return "Duplicar fuerza de línea. Duplica el daño de todas las criaturas presentes en la línea propia seleccionada.";
+        return "Duplicar fuerza de linea. Duplica el daño de todas las criaturas presentes en la línea propia seleccionada.";
     }
 
     @Override
@@ -24,7 +24,7 @@ public class DuplicarFuerzaLinea implements Efecto {
     public void validar(ContextoJugada contexto) {
         contexto.getLineaObjetivo();
         if (!permiteObjetivo(contexto.getJugador(), contexto.getJugadorObjetivo())) {
-            throw new IllegalArgumentException("Solo podés duplicar la fuerza de una línea propia");
+            throw new IllegalArgumentException("Solo podes duplicar la fuerza de una linea propia");
         }
     }
 

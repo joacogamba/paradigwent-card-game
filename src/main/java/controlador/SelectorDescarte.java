@@ -28,10 +28,12 @@ public final class SelectorDescarte {
         Rectangle2D pantalla = Screen.getScreensForRectangle(propietario.getX(), propietario.getY(),
                 propietario.getWidth(), propietario.getHeight()).stream()
                 .findFirst().orElse(Screen.getPrimary()).getVisualBounds();
+
         double ancho = Math.min(560, pantalla.getWidth() - 40);
         double alto = Math.min(540, pantalla.getHeight() - 80);
 
         Label instruccion = new Label("Elegi una carta de tu descarte para devolverla a tu mano.");
+
         instruccion.setWrapText(true);
         instruccion.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
 
@@ -44,9 +46,11 @@ public final class SelectorDescarte {
         lista.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
         lista.setMinSize(0, 0);
         lista.setFixedCellSize(110);
+
         VBox contenido = new VBox(12, instruccion, lista);
         contenido.setMinSize(0, 0);
         VBox.setVgrow(lista, Priority.ALWAYS);
+
         lista.setCellFactory(vista -> new ListCell<Carta>() {
             @Override
             protected void updateItem(Carta carta, boolean vacia) {
@@ -76,16 +80,19 @@ public final class SelectorDescarte {
         dialogo.getDialogPane().setContent(contenido);
         dialogo.getDialogPane().setMinSize(0, 0);
         dialogo.getDialogPane().setPrefSize(ancho, alto - 40);
+
         dialogo.setOnShown(evento -> {
             dialogo.setWidth(ancho);
             dialogo.setHeight(alto);
             dialogo.setX(pantalla.getMinX() + (pantalla.getWidth() - ancho) / 2);
             dialogo.setY(pantalla.getMinY() + (pantalla.getHeight() - alto) / 2);
         });
+
         dialogo.getDialogPane().lookupButton(recuperar).disableProperty()
                 .bind(lista.getSelectionModel().selectedItemProperty().isNull());
         dialogo.setResultConverter(boton -> boton == recuperar
                 ? lista.getSelectionModel().getSelectedItem() : null);
+
         return dialogo.showAndWait();
     }
 }

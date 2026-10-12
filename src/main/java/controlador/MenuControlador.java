@@ -14,7 +14,8 @@ public class MenuControlador {
 
     @FXML
     private void iniciarJuego(ActionEvent evento) throws IOException {
-        Stage stage = (Stage) ((Node) evento.getSource()).getScene().getWindow();navegacion.iniciarJuego(stage);
+        Stage stage = (Stage) ((Node) evento.getSource()).getScene().getWindow();
+        navegacion.iniciarJuego(stage);
         musicaMenu.detener();
         musicaMenu.cerrar();
     }

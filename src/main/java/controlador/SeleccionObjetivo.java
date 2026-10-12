@@ -31,7 +31,7 @@ public final class SeleccionObjetivo {
 
     public void seleccionarCriatura(Partida partida, CartaCriatura criatura, Jugador propietario) {
         if (getTipoObjetivo() != TipoObjetivo.CRIATURA) {
-            throw new IllegalStateException("La selección pendiente no requiere una criatura");
+            throw new IllegalStateException("La seleccion pendiente no requiere una criatura");
         }
         partida.jugarCarta(jugador, carta, criatura, propietario);
     }
@@ -42,14 +42,14 @@ public final class SeleccionObjetivo {
 
     public void seleccionarLinea(Partida partida, LineaAtaque linea, Jugador propietario) {
         if (getTipoObjetivo() != TipoObjetivo.LINEA) {
-            throw new IllegalStateException("La selección pendiente no requiere una línea");
+            throw new IllegalStateException("La seleccion pendiente no requiere una línea");
         }
         partida.jugarCarta(jugador, carta, propietario, linea);
     }
 
     public void seleccionarCartaDescarte(Partida partida, Carta cartaObjetivo) {
         if (getTipoObjetivo() != TipoObjetivo.CARTA_DESCARTE) {
-            throw new IllegalStateException("La selección pendiente no requiere una carta del descarte");
+            throw new IllegalStateException("La seleccion pendiente no requiere una carta del descarte");
         }
         partida.jugarCarta(jugador, carta, cartaObjetivo);
     }

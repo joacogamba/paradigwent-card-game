@@ -24,7 +24,7 @@ public class DuplicarFuerzaCriatura implements Efecto {
     public void validar(ContextoJugada contexto) {
         contexto.getCriaturaObjetivo();
         if (!permiteObjetivo(contexto.getJugador(), contexto.getJugadorObjetivo())) {
-            throw new IllegalArgumentException("Solo podés duplicar la fuerza de una criatura propia");
+            throw new IllegalArgumentException("Solo podes duplicar la fuerza de una criatura propia");
         }
     }
 

@@ -5,9 +5,10 @@ import javafx.fxml.FXML;
 import javafx.beans.binding.Bindings;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.transform.Scale;
@@ -44,8 +45,6 @@ public class TableroControlador {
     private Button botonCancelarSeleccion;
     @FXML
     private HBox manoJugador;
-    @FXML
-    private Pane capaTablero;
     @FXML
     private Label labelRonda;
     @FXML
@@ -165,6 +164,29 @@ public class TableroControlador {
         actualizarVista();
     }
 
+    @FXML
+    private void rendirse() {
+        if (partida.terminoPartida() || pantallaTurno.isVisible()) {
+            return;
+        }
+
+        ButtonType confirmar = new ButtonType("Sí, rendirme", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, "¿Estás seguro de que querés rendirte?", confirmar, cancelar);
+        alerta.initOwner(contenedorTablero.getScene().getWindow());
+        alerta.setTitle("Rendirse");
+        alerta.setHeaderText(null);
+        ((Button) alerta.getDialogPane().lookupButton(confirmar)).setDefaultButton(false);
+        ((Button) alerta.getDialogPane().lookupButton(cancelar)).setDefaultButton(true);
+
+        if (alerta.showAndWait().orElse(cancelar) == confirmar) {
+            partida.rendirse(partida.getJugadorActual());
+            seleccionPendiente = null;
+            actualizarVista();
+        }
+    }
+
     private void mostrarMensaje(String titulo, String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle(titulo);
@@ -181,6 +203,7 @@ public class TableroControlador {
         if (carta.getTipoObjetivo() != TipoObjetivo.NINGUNO) {
             seleccionPendiente = new SeleccionObjetivo(carta, partida.getJugadorActual());
             actualizarVista();
+
             if (carta.getTipoObjetivo() == TipoObjetivo.CARTA_DESCARTE) {
                 mostrarSelectorDescarte();
             }
@@ -217,6 +240,7 @@ public class TableroControlador {
             seleccionPendiente = null;
             sonidoCarta.reproducirDesdeInicio();
             actualizarVista();
+
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarMensaje("No se pudo jugar la carta", e.getMessage());
         }
@@ -226,17 +250,19 @@ public class TableroControlador {
         SelectorDescarte selector = new SelectorDescarte();
 
         while (seleccionPendiente != null) {
-            var objetivo = selector.mostrar(contenedorTablero.getScene().getWindow(),
-                    seleccionPendiente.verCartasDescarte());
+            var objetivo = selector.mostrar(contenedorTablero.getScene().getWindow(), seleccionPendiente.verCartasDescarte());
+
             if (objetivo.isEmpty()) {
                 cancelarSeleccion();
                 return;
             }
+
             try {
                 seleccionPendiente.seleccionarCartaDescarte(partida, objetivo.get());
                 seleccionPendiente = null;
                 sonidoCarta.reproducirDesdeInicio();
                 actualizarVista();
+
             } catch (IllegalArgumentException | IllegalStateException e) {
                 mostrarMensaje("No se pudo jugar la carta", e.getMessage());
             }
@@ -254,6 +280,7 @@ public class TableroControlador {
             seleccionPendiente = null;
             sonidoCarta.reproducirDesdeInicio();
             actualizarVista();
+
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarMensaje("No se pudo jugar la carta", e.getMessage());
         }
@@ -261,6 +288,7 @@ public class TableroControlador {
 
     private void mostrarSeleccion() {
         boolean pendiente = seleccionPendiente != null;
+
         labelSeleccion.setVisible(pendiente);
         botonCancelarSeleccion.setVisible(pendiente);
         manoJugador.setDisable(pendiente);
@@ -272,9 +300,11 @@ public class TableroControlador {
                 case LINEA:
                     indicacion = ": selecciona una de tus tres lineas, incluso vacia.";
                     break;
+
                 case CARTA_DESCARTE:
                     indicacion = ": selecciona una carta de tu descarte.";
                     break;
+
                 default:
                     indicacion = seleccionPendiente.permiteObjetivo(partida.getJugadorActual())
                             ? ": selecciona una criatura propia."
@@ -292,7 +322,6 @@ public class TableroControlador {
             vistaCarta.setCursor(javafx.scene.Cursor.HAND);
 
             vistaCarta.setOnMouseClicked(event -> jugarCartaSeleccionada(carta));
-
             manoJugador.getChildren().add(vistaCarta);
         }
     }
@@ -321,16 +350,15 @@ public class TableroControlador {
 
             if (seleccionarCriatura) {
                 vistaCarta.setCursor(javafx.scene.Cursor.HAND);
-                vistaCarta.setStyle(vistaCarta.getStyle()
-                        + "-fx-effect: dropshadow(gaussian, #f3dca9, 6, 0.7, 0, 0);");
+                vistaCarta.setStyle(vistaCarta.getStyle() + "-fx-effect: dropshadow(gaussian, #f3dca9, 6, 0.7, 0, 0);");
             }
+
             vistaCarta.setOnMouseClicked(event -> {
                 if (seleccionarCriatura) {
                     seleccionarCriatura(criatura, jugador);
                     event.consume();
                 }
             });
-
             contenedor.getChildren().add(vistaCarta);
         }
     }
@@ -401,9 +429,11 @@ public class TableroControlador {
             seleccionPendiente = null;
             manoJugador.setDisable(true);
             botonPasar.setDisable(true);
+
             try {
                 detenerMusica();
                 navegacion.mostrarResultados((Stage) contenedorTablero.getScene().getWindow(), partida);
+
             } catch (IOException e) {
                 mostrarMensaje("No se pudieron mostrar los resultados", e.getMessage());
             }

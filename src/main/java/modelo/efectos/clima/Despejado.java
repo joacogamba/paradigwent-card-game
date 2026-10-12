@@ -9,7 +9,7 @@ import java.util.List;
 public class Despejado implements EfectoClima {
     @Override
     public String getDescripcion() {
-        return "Despejado. Elimina el clima activo y deja de aplicar su modificación al daño.";
+        return "Despejado. Elimina el clima activo y deja de aplicar su modificacion al daño.";
     }
 
     @Override

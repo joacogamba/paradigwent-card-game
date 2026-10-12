@@ -12,7 +12,7 @@ public class ReproductorMusica {
         URL recurso = getClass().getResource(ruta);
 
         if (recurso == null) {
-            throw new IllegalArgumentException("No se encontró el audio: " + ruta);
+            throw new IllegalArgumentException("No se encontro el audio: " + ruta);
         }
 
         Media media = new Media(recurso.toExternalForm());

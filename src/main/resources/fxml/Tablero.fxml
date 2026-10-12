@@ -25,7 +25,8 @@
          <children>
             <Label fx:id="labelClima" layoutX="462.0" layoutY="12.0" prefHeight="51.0" prefWidth="301.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" text="Sin clima activo" wrapText="true" />
             <StackPane fx:id="imagenClima" layoutX="678.0" layoutY="729.0" prefHeight="121.0" prefWidth="97.0" visible="false" />
-            <Label fx:id="labelSeleccion" layoutX="610.0" layoutY="395.0" prefHeight="160.0" prefWidth="155.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" visible="false" wrapText="true" />
+            <Button layoutX="660.0" layoutY="387.0" mnemonicParsing="false" onAction="#rendirse" prefHeight="40.0" prefWidth="107.0" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" text="RENDIRSE" />
+            <Label fx:id="labelSeleccion" layoutX="610.0" layoutY="440.0" prefHeight="115.0" prefWidth="155.0" style="-fx-text-fill: #f3dca9; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-color: #1b1818; -fx-padding: 8;" visible="false" wrapText="true" />
             <Button fx:id="botonCancelarSeleccion" layoutX="610.0" layoutY="565.0" onAction="#cancelarSeleccion" prefWidth="155.0" style="-fx-background-color: #1b1818; -fx-text-fill: #f1db9c; -fx-border-color: #c9a352; -fx-border-width: 2; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;" text="CANCELAR" visible="false" />
             <HBox fx:id="asedioSuperior" layoutX="93.0" layoutY="87.0" prefHeight="91.0" prefWidth="496.0" />
             <HBox fx:id="distanciaSuperior" layoutX="93.0" layoutY="193.0" prefHeight="99.0" prefWidth="496.0" />
